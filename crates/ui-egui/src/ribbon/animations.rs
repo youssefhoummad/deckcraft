@@ -94,7 +94,12 @@ pub(crate) fn animations(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             };
             for (i, x) in quick.iter().take(5).enumerate() {
                 let on = selected == Some(i);
-                if ToggleButton::new(x.1.to_string(), Bind::given(on)).enabled(has_sel).show(ui).clicks > 0 {
+                let icon = match x.2 {
+                    AnimClass::Emphasis => Icon::AnimEmphasis,
+                    AnimClass::Exit => Icon::AnimExit,
+                    _ => Icon::AnimEntrance,
+                };
+                if ToggleButton::new(x.1.to_string(), Bind::given(on)).icon(icon.id()).arrangement(Arrangement::Inline).enabled(has_sel).show(ui).clicks > 0 {
                     let _ = app.run("animation.set", json!({"effect": x.0, "class": x.2.xml()}));
                 }
             }
@@ -210,7 +215,7 @@ pub(crate) fn animations(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
 /// The Timing group's labelled Start, Duration and Delay fields over the current animation `cur`.
 fn timing(app: &mut SlideApp, ui: &mut Ui, cur: Option<&deckcraft_model::Animation>, starts: &[Entry<String>], start: &str) {
     let mut field = Field::new(tl!("Start")).id_salt("start").show(ui, |ui, _| {
-        Select::new(tl!("Start"), Bind::given(start.to_owned()), starts).enabled(cur.is_some()).show(ui).events.committed().cloned()
+        super::compact(ui, |ui| Select::new(tl!("Start"), Bind::given(start.to_owned()), starts).enabled(cur.is_some()).show(ui)).events.committed().cloned()
     });
     if let Some(start) = field.settle(|_, value| value.take()).flatten() {
         let _ = app.run("animation.timing", json!({"start": start}));
@@ -222,13 +227,13 @@ fn timing(app: &mut SlideApp, ui: &mut Ui, cur: Option<&deckcraft_model::Animati
         // `key` keeps the field's identity; only the caption follows the language.
         let label = tl!(label);
         let mut field = Field::new(label).id_salt(key).show(ui, |ui, _| {
-            NumberField::new(label, Bind::given(Some(seconds)))
+            super::compact(ui, |ui| NumberField::new(label, Bind::given(Some(seconds)))
                 .range(0.0..=f64::MAX)
                 .step(0.25)
                 .unit("s")
                 .step_arrows(StepArrows::Hidden)
                 .enabled(cur.is_some())
-                .show(ui)
+                .show(ui))
                 .events
                 .committed()
                 .copied()

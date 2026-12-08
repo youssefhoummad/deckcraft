@@ -180,10 +180,10 @@ pub(crate) fn size_group(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
                 // `param` keeps the field's identity; only the caption follows the language.
                 let label = tl!(label);
                 let mut field = Field::new(label).id_salt(param).show(ui, |ui, _| {
-                    NumberField::length(label, Bind::given(initial), lengths)
+                    super::compact(ui, |ui| NumberField::length(label, Bind::given(initial), lengths)
                         .step_arrows(StepArrows::Trailing)
                         .enabled(bx.is_some())
-                        .show(ui)
+                        .show(ui))
                         .events
                         .committed()
                         .copied()

@@ -140,13 +140,13 @@ fn font(app: &mut SlideApp, ui: &mut Ui, state: &Value) {
             let picked = ui
                 .scope(|ui| {
                     ui.set_max_width(125.0);
-                    FontPicker::new(Word::plain(tl!("Font")), Bind::given(family), fonts::catalog())
+                    super::compact(ui, |ui| FontPicker::new(Word::plain(tl!("Font")), Bind::given(family), fonts::catalog())
                 .kind(FontPickerKind::Plain)
                 .name_click(NameClick::OpensList)
                 .host(&groups)
                 .actions(&actions)
                 .enabled(commands::resolve(ui.ctx(), "format.font").enabled)
-                .show(ui)
+                .show(ui))
                 })
                 .inner;
             if let Some(family) = picked.host_picked.as_ref().or(picked.picked.as_ref()).or_else(|| picked.edit.events.committed()) {
@@ -158,11 +158,11 @@ fn font(app: &mut SlideApp, ui: &mut Ui, state: &Value) {
             }
             let presets: Vec<_> =
                 deckcraft_engine::cmd::format::SIZES.iter().map(|size| Entry::new(NumberPick::Number(*size), size.to_string())).collect();
-            let size = NumberField::new(Word::plain(tl!("Font size")), Bind::given(state["size"].as_f64()))
+            let size = super::compact(ui, |ui| NumberField::new(Word::plain(tl!("Font size")), Bind::given(state["size"].as_f64()))
                 .presets(&presets)
                 .preset_click(PresetClick::OpensList)
                 .enabled(commands::resolve(ui.ctx(), "format.size").enabled)
-                .show(ui);
+                .show(ui));
             if let Some(Some(size)) = size.events.committed() {
                 let _ = app.run("format.size", json!({"size": size}));
             }

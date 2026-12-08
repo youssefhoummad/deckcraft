@@ -141,7 +141,7 @@ pub(crate) fn transitions(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         let other = Entry::new(SoundChoice::Other, tl!("Other Sound…")).stepped(false);
         entries.push(if app.host.files().can_pick() { other } else { other.disabled_reason(tl!("Choosing a sound file needs the desktop app")) });
         let mut field = Field::new(tl!("Sound")).id_salt("sound").show(ui, |ui, _| {
-            Select::new(tl!("Sound"), Bind::given(value.clone()), &entries).placeholder(name.clone()).show(ui).events.committed().cloned()
+            super::compact(ui, |ui| Select::new(tl!("Sound"), Bind::given(value.clone()), &entries).placeholder(name.clone()).show(ui)).events.committed().cloned()
         });
         let looping = cur.as_ref().is_some_and(|t| t.sound_loop);
         if let Some(choice) = field.settle(|_, value| value.take()).flatten() {
@@ -174,12 +174,12 @@ pub(crate) fn transitions(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
 fn timing(app: &mut SlideApp, ui: &mut Ui, cur: Option<&deckcraft_model::Transition>) {
     let duration = cur.map(|t| t.duration_ms as f64 / 1000.0).unwrap_or(1.0);
     let mut field = Field::new(tl!("Duration")).id_salt("duration").show(ui, |ui, _| {
-        NumberField::new(tl!("Duration"), Bind::given(Some(duration)))
+        super::compact(ui, |ui| NumberField::new(tl!("Duration"), Bind::given(Some(duration)))
             .range(0.0..=f64::MAX)
             .step(0.25)
             .unit("s")
             .step_arrows(StepArrows::Hidden)
-            .show(ui)
+            .show(ui))
             .events
             .committed()
             .copied()
@@ -199,12 +199,12 @@ fn timing(app: &mut SlideApp, ui: &mut Ui, cur: Option<&deckcraft_model::Transit
         if let Some(on) = output.events.committed() {
             let _ = app.run("transition.timing", json!({"after": if *on { json!(after.unwrap_or(0)) } else { Value::Null }}));
         }
-        let output = NumberField::new(tl!("After"), Bind::given(Some(after.unwrap_or(0) as f64 / 1000.0)))
+        let output = super::compact(ui, |ui| NumberField::new(tl!("After"), Bind::given(Some(after.unwrap_or(0) as f64 / 1000.0)))
             .range(0.0..=f64::MAX)
             .step(1.0)
             .unit("s")
             .step_arrows(StepArrows::Hidden)
-            .show(ui);
+            .show(ui));
         if let Some(seconds) = output.events.committed().and_then(|value| *value) {
             let _ = app.run("transition.timing", json!({"after": (seconds * 1000.0).round() as u64}));
         }

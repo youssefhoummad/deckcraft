@@ -357,3 +357,14 @@ mod feature_name_tests {
         assert_eq!(h.state().ui.tab, saved, "display words must not replace the saved key");
     }
 }
+
+/// Shows a ribbon edit line or combo box at a compact height, below the ribbon's button row.
+pub(crate) fn compact<R>(ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui) -> R) -> R {
+    craft::ui::runtime::env::with_env(
+        ui,
+        |overrides| {
+            overrides.values.set(RIBBON_LOOK.row(28));
+        },
+        add,
+    )
+}
