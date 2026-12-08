@@ -1,5 +1,6 @@
 {
   "all": {
+    "radius.button": 4,
     "radius.surface": 8,
     "size.bar.status": 28,
     "size.bar.title": 38,

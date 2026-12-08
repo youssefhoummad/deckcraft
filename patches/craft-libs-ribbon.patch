@@ -252,6 +252,28 @@ index 0dc77e840..4c2a6434f 100644
  }
  
  /// What the ribbon reports for a pass.
+diff --git a/crates/menu/src/ribbon/backstage.rs b/crates/menu/src/ribbon/backstage.rs
+index f484de646..b3417aef6 100644
+--- a/crates/menu/src/ribbon/backstage.rs
++++ b/crates/menu/src/ribbon/backstage.rs
+@@ -151,7 +151,7 @@ impl<'a, K: Clone + Eq + Hash + Send + Sync + Debug + 'static> BackstageView<'a,
+                                 }
+                             }
+                             Navigation::new(arrival).show(ui, |ui, _| {
+-                                Stack::new().fill_width().gap(Gap::None).show(ui, |ui, _| {
++                                Stack::new().fill_width().gap(Gap::Tight).show(ui, |ui, _| {
+                                     for (at, group) in self.groups.iter().filter(|group| !group.is_empty()).enumerate() {
+                                         if at > 0 {
+                                             Divider::horizontal().show(ui);
+@@ -161,7 +161,7 @@ impl<'a, K: Clone + Eq + Hash + Send + Sync + Debug + 'static> BackstageView<'a,
+                                 });
+                                 // Filling room keeps the bottom entries at their edge in the same roving group.
+                                 Stack::new().fill().show(ui, |_, _| {});
+-                                Stack::new().fill_width().gap(Gap::None).show(ui, |ui, _| {
++                                Stack::new().fill_width().gap(Gap::Tight).show(ui, |ui, _| {
+                                     if !self.bottom.is_empty() {
+                                         Divider::horizontal().show(ui);
+                                     }
 diff --git a/crates/menu/src/ribbon/gallery.rs b/crates/menu/src/ribbon/gallery.rs
 index b11c1a0c9..5ddfe270d 100644
 --- a/crates/menu/src/ribbon/gallery.rs

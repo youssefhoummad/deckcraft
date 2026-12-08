@@ -149,7 +149,13 @@ pub(crate) fn tabs(app: &SlideApp) -> Vec<RibbonTab<TabKey>> {
         .map(|entry| {
             // `entry.key` is the tab's saved id; only its caption follows the interface language.
             let tab = RibbonTab::new(entry.key, tl!(entry.label));
-            if entry.contextual { tab.contextual() } else { tab }
+            if entry.contextual {
+                tab.contextual()
+            } else if entry.key == TabKey::File {
+                tab.file()
+            } else {
+                tab
+            }
         })
         .collect()
 }
