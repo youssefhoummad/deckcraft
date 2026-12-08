@@ -8,8 +8,8 @@ jobs:
   build:
     runs-on: windows-latest
     env:
-      DECKCRAFT_TRIAL: 0.20.0-ribbon.2
-      TRIAL_TAG: deckcraft-ribbon-trial-2
+      DECKCRAFT_TRIAL: 0.20.0-ribbon.3
+      TRIAL_TAG: deckcraft-ribbon-trial-3
     steps:
       - uses: actions/checkout@v4
       - name: Fetch craft-libs at the pinned revision and apply the ribbon patch
@@ -32,8 +32,19 @@ jobs:
           echo "CRAFT_FONTS_DIR=$GITHUB_WORKSPACE/craft-fonts" >> "$GITHUB_ENV"
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
-      - name: Build
+      - name: Build (static C runtime, no VC++ redistributable needed)
+        env:
+          RUSTFLAGS: -C target-feature=+crt-static
         run: cargo build --release -p deckcraft
+      - name: Verify no VC++ runtime import
+        shell: pwsh
+        run: |
+          $b = [System.IO.File]::ReadAllBytes("target/release/deckcraft.exe")
+          $t = [System.Text.Encoding]::ASCII.GetString($b)
+          foreach ($n in "VCRUNTIME","MSVCP","VCOMP","api-ms-win-crt","ucrtbase") {
+            if ($t -match [regex]::Escape($n)) { Write-Error "exe still imports $n"; exit 1 }
+          }
+          Write-Host "no CRT/VC++ runtime imports"
       - name: Package private trial release
         shell: pwsh
         run: |
@@ -61,4 +72,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$TRIAL_TAG" "dist/DeckCraft-$DECKCRAFT_TRIAL-windows-x64.zip" --target "$GITHUB_SHA" --prerelease --title "DeckCraft $DECKCRAFT_TRIAL trial" --notes "Windows x64 trial, built on upstream storytold/deckcraft main (680f2bb) with the one-line ribbon (Design, Transitions and Animations galleries are now dropdown buttons), Fluent colours with a PowerPoint orange accent, and Microsoft Fluent icons. Checked on Linux CI screenshots only; please test on Windows. Source commit: $GITHUB_SHA. Unsigned custom build; extract the ZIP and run deckcraft.exe."
+          gh release create "$TRIAL_TAG" "dist/DeckCraft-$DECKCRAFT_TRIAL-windows-x64.zip" --target "$GITHUB_SHA" --prerelease --title "DeckCraft $DECKCRAFT_TRIAL trial" --notes "Windows x64 trial, built on upstream storytold/deckcraft main (680f2bb) with the one-line ribbon (Design, Transitions and Animations galleries are now dropdown buttons), Fluent colours with a PowerPoint orange accent, statically linked C runtime (no VC++ redistributable needed), and Microsoft Fluent icons. Checked on Linux CI screenshots only; please test on Windows. Source commit: $GITHUB_SHA. Unsigned custom build; extract the ZIP and run deckcraft.exe."
