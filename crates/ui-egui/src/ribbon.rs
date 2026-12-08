@@ -62,7 +62,7 @@ use view::view;
 /// How the ribbon buttons look, in points: the one-line ribbon draws 20-point icons in 18-point buttons, its menu arrows
 /// as filled triangles in 10 points, and a 30-point row; its tabs rest in the text colour over a 3-point underline;
 /// its body stands on its own lighter fill, ruled above and below.
-pub(crate) const RIBBON_LOOK: RibbonLook = RibbonLook::new(20, 18).arrow(10).row(30).tabs(3).body(RibbonBody::Band).simple();
+pub(crate) const RIBBON_LOOK: RibbonLook = RibbonLook::new(22, 20).arrow(10).row(40).tabs(3).body(RibbonBody::Band).simple();
 
 /// Which contextual tabs apply to the selection.
 fn contextual(app: &SlideApp) -> Vec<&'static str> {
@@ -203,6 +203,8 @@ pub fn show(app: &mut SlideApp, ui: &mut Ui) {
     let qat_items = app.ui.qat.clone();
     let mut pick = None;
     let mut menu = |ui: &mut Ui, request: &RibbonMenuRequest, cx: &mut BodyCx<'_>| qat_menu(ui, request, cx, &qat_items, &mut pick);
+    // Main buttons show their label beside the icon, as in the PowerPoint ribbon; dense toggles are icon-only.
+    craft::ui::buttons::set_keep_labels(true);
     let output = Ribbon::new("Ribbon", &tabs, Bind::given(current))
         .id(ribbon_id())
         .look(RIBBON_LOOK)
