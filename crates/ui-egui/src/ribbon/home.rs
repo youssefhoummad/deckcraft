@@ -59,7 +59,7 @@ pub(super) fn painter_toggle(
 /// A button that shows only the three dots and opens `body` as a menu: the group's less used commands.
 fn more_menu(ui: &mut Ui, name: &str, mut body: impl FnMut(&mut Ui)) {
     let button = IconButton::new(Icon::More.id()).label(Word::plain(tl!("More"))).popup(PopupKind::Menu).show(ui);
-    Menu::new(Word::plain(crate::i18n::t_flat(name))).opened_by(&button.response, Trigger::Click).show(ui, |ui, _| body(ui));
+    Menu::new(Word::plain(tl!(name))).opened_by(&button.response, Trigger::Click).show(ui, |ui, _| body(ui));
 }
 
 fn clipboard(app: &mut SlideApp, ui: &mut Ui) {
