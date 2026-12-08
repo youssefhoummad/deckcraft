@@ -84,12 +84,9 @@ pub(crate) fn transitions(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
                     cx.request_close();
                 }
             };
-            let output = Gallery::new("Transitions", &items, selected.as_ref())
-                .tiles(8, 4)
-                .caption(CaptionPlace::Below)
-                .more(GalleryMore::Body(&mut more))
-                .show(ui);
-            if let Some(kind) = output.picked.and_then(|i| shown.get(i).map(|x| x.0.to_string())).or(more_pick) {
+            let tbutton = Button::new(tl!("Transitions")).icon(Icon::EffectOptions.id()).arrangement(Arrangement::Inline).popup(PopupKind::Menu).show(ui);
+            Menu::new(tl!("Transitions")).opened_by(&tbutton.response, Trigger::Click).show(ui, |ui, cx| more(ui, cx));
+            if let Some(kind) = more_pick {
                 let _ = app.run("transition.set", json!({"kind": kind}));
             }
             let options = transition_effect_rows(&kind, cur.as_ref().map(|t| t.option.as_str()));
