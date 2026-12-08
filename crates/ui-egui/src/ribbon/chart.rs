@@ -11,7 +11,7 @@ use craft::ui::runtime::commands::CommandRef;
 
 /// Opens the chart's editing and arrangement groups.
 pub(crate) fn chart_design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
-    row.group(RibbonGroup::new("chart.design", tl!("Chart"), Icon::ChangeChartType.id().into()), |ui| {
+    row.group(RibbonGroup::new("chart.design", tl!("Chart"), Icon::ChangeChartType.id().into()).inline(), |ui| {
         let opener = Button::new(tl!("Change Chart Type"))
             .icon(Icon::ChangeChartType.id())
             .arrangement(Arrangement::Stacked)

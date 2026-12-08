@@ -69,7 +69,7 @@ impl Tokens {
             hover: Color32::from_rgb(0xEB, 0xEB, 0xEB),
             pressed: Color32::from_rgb(0xDE, 0xDE, 0xDE),
             selected: Color32::from_rgb(0xE6, 0xE6, 0xE6),
-            accent: Color32::from_rgb(0xD9, 0x5A, 0x1A),
+            accent: Color32::from_rgb(0xD2, 0x47, 0x26),
             accent_text: Color32::WHITE,
             contextual: Color32::from_rgb(0xC2, 0x4E, 0x14),
             selection: Color32::from_rgb(0x7A, 0x7A, 0x7A),
@@ -101,8 +101,8 @@ impl Tokens {
             hover: Color32::from_rgb(0x40, 0x40, 0x40),
             pressed: Color32::from_rgb(0x4C, 0x4C, 0x4C),
             selected: Color32::from_rgb(0x47, 0x47, 0x47),
-            accent: Color32::from_rgb(0xF2, 0x6B, 0x1D),
-            accent_text: Color32::WHITE,
+            accent: Color32::from_rgb(0xFF, 0x8A, 0x5C),
+            accent_text: Color32::from_rgb(0x1F, 0x1F, 0x1F),
             contextual: Color32::from_rgb(0xF5, 0x8A, 0x4B),
             selection: Color32::from_rgb(0xF2, 0x6B, 0x1D),
             handle_fill: Color32::WHITE,
@@ -284,8 +284,60 @@ pub fn root_env() -> craft::ui::runtime::env::RootEnv {
     root.values.set(craft::ui::text::NumberPrecision::Hundredths);
     root.values.set(craft::ui::runtime::env::InchSpelling::Mark);
     root.values.set(craft::ui::menu::ValueMark::Fill);
-    root
+    root.library_theme(std::sync::Arc::clone(&FLUENT_THEME))
+        .accents(Some(craft::theme::AccentSeeds { light: craft::theme::Rgba::rgb(0xD2, 0x47, 0x26), dark: craft::theme::Rgba::rgb(0xFF, 0x8A, 0x5C) }))
 }
+
+/// The Fluent (Windows 11, WinUI 3) palette: the suite's default theme with the one-line ribbon's light and dark colours
+/// pinned over it. The accent (PowerPoint orange) comes from the accent seeds in [`root_env`].
+static FLUENT_THEME: std::sync::LazyLock<std::sync::Arc<craft::theme::ThemeDef>> = std::sync::LazyLock::new(|| {
+    use craft::theme::{ColorToken as T, Rgba, ThemeId, builtins};
+    let base = builtins().iter().find(|t| t.id == ThemeId::suite_default()).cloned().unwrap_or_else(|| builtins()[0].clone());
+    let mut def = base;
+    if let Ok(id) = ThemeId::parse("deckcraft-fluent") {
+        def.id = id;
+    }
+    let hex = |s: &str| Rgba::from_hex(s).unwrap_or(Rgba::rgb(0, 0, 0));
+    let light = [
+        (T::SurfaceBackground, "#F9FAFC"),
+        (T::SurfaceChrome, "#F3F6FA"),
+        (T::SurfaceRaised, "#FFFFFF"),
+        (T::SurfacePanel, "#F9FAFC"),
+        (T::SurfaceCanvas, "#E9EDF3"),
+        (T::SurfacePage, "#FFFFFF"),
+        (T::TextNormal, "#1A1A1A"),
+        (T::TextMuted, "#616161"),
+        (T::TextDisabled, "#A0A0A0"),
+        (T::LineBorder, "#D9DEE7"),
+        (T::LineDivider, "#E5E7EB"),
+        (T::AccentSoft, "#FBE3DA"),
+    ];
+    let dark = [
+        (T::SurfaceBackground, "#292929"),
+        (T::SurfaceChrome, "#202020"),
+        (T::SurfaceRaised, "#333333"),
+        (T::SurfacePanel, "#292929"),
+        (T::SurfaceCanvas, "#181818"),
+        (T::SurfacePage, "#FFFFFF"),
+        (T::TextNormal, "#F5F5F5"),
+        (T::TextMuted, "#B3B3B3"),
+        (T::TextDisabled, "#666666"),
+        (T::LineBorder, "#404040"),
+        (T::LineDivider, "#383838"),
+        (T::AccentSoft, "#5A2D1C"),
+    ];
+    for app in def.apps.values_mut() {
+        app.pins = Default::default();
+        app.high_contrast = Default::default();
+    }
+    for (token, value) in light {
+        def.pins.light.colors.insert(token, hex(value));
+    }
+    for (token, value) in dark {
+        def.pins.dark.colors.insert(token, hex(value));
+    }
+    std::sync::Arc::new(def)
+});
 
 #[cfg(test)]
 mod tests {

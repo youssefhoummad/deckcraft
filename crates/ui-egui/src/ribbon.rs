@@ -1,6 +1,6 @@
 //! Title bar, ribbon tabs and the ribbon card with every tab's groups.
 
-use craft::menu::ribbon::{RibbonBody, RibbonFit, RibbonLook};
+use craft::menu::ribbon::{RibbonBody, RibbonLook};
 use craft::menu::{Ribbon, RibbonMenuRequest, RibbonTab};
 use craft::ui::contract::{Bind, BodyCx, Show as _};
 use craft::ui::menu::MenuItem;
@@ -58,6 +58,11 @@ pub use title_bar::title_bar;
 use transitions::transitions;
 pub(crate) use view::ZoomPick;
 use view::view;
+
+/// How the ribbon buttons look, in points: the one-line ribbon draws 20-point icons in 18-point buttons, its menu arrows
+/// as filled triangles in 10 points, and a 30-point row; its tabs rest in the text colour over a 3-point underline;
+/// its body stands on its own lighter fill, ruled above and below.
+pub(crate) const RIBBON_LOOK: RibbonLook = RibbonLook::new(20, 18).arrow(10).row(30).tabs(3).body(RibbonBody::Band).simple();
 
 /// Which contextual tabs apply to the selection.
 fn contextual(app: &SlideApp) -> Vec<&'static str> {
@@ -200,7 +205,7 @@ pub fn show(app: &mut SlideApp, ui: &mut Ui) {
     let mut menu = |ui: &mut Ui, request: &RibbonMenuRequest, cx: &mut BodyCx<'_>| qat_menu(ui, request, cx, &qat_items, &mut pick);
     let output = Ribbon::new("Ribbon", &tabs, Bind::given(current))
         .id(ribbon_id())
-        .look(RibbonLook::new(30, 17).tabs(3).row(22).arrow(10).one_line(8).body(RibbonBody::Card).untitled().fit(RibbonFit::Scroll))
+        .look(RIBBON_LOOK)
         .minimised(Bind::bound(&mut collapsed))
         .context_menu(&mut menu)
         .show(ui, |row, key| match key {

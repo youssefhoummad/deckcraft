@@ -27,17 +27,17 @@ pub(super) fn pens() -> [(Icon, &'static str, ToolKind); 5] {
 
 /// Opens the drawing tools and ink conversion groups.
 pub(crate) fn draw(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
-    row.group(RibbonGroup::new("tools", tl!("Tools"), Icon::LassoSelect.id().into()), |ui| {
+    row.group(RibbonGroup::new("tools", tl!("Tools"), Icon::LassoSelect.id().into()).inline(), |ui| {
         for (icon, label, kind) in tools() {
             ToggleButton::command(states::tool_ref(&kind, false)).label(tl!(label)).icon(icon.id()).arrangement(Arrangement::Stacked).show(ui);
         }
     });
-    row.group(RibbonGroup::new("pens", tl!("Pens"), Icon::Pen.id().into()), |ui| {
+    row.group(RibbonGroup::new("pens", tl!("Pens"), Icon::Pen.id().into()).inline(), |ui| {
         for (icon, label, kind) in pens() {
             ToggleButton::command(states::tool_ref(&kind, false)).label(tl!(label)).icon(icon.id()).arrangement(Arrangement::Stacked).show(ui);
         }
     });
-    row.group(RibbonGroup::new("convert", tl!("Convert"), Icon::InkToShape.id().into()), |ui| {
+    row.group(RibbonGroup::new("convert", tl!("Convert"), Icon::InkToShape.id().into()).inline(), |ui| {
         let has_ink = app.session.doc().is_ok_and(|d| d.shapes().iter().any(|s| matches!(s.kind, deckcraft_model::ShapeKind::Ink { .. })));
         if Button::new(tl!("Ink to Shape"))
             .icon(Icon::InkToShape.id())

@@ -447,11 +447,11 @@ pub(crate) fn home(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         }
     }
     let state = fmt_state(app);
-    row.group(RibbonGroup::new("home.clipboard", Word::plain(tl!("Clipboard")), Icon::Paste.id().into()), |ui| clipboard(app, ui));
-    row.group(RibbonGroup::new("home.slides", Word::plain(tl!("Slides")), Icon::NewSlide.id().into()), |ui| slides(app, ui));
-    row.group(RibbonGroup::new("home.font", Word::plain(tl!("Font")), Icon::Fonts.id().into()), |ui| font(app, ui, &state));
-    row.group(RibbonGroup::new("home.paragraph", Word::plain(tl!("Paragraph")), Icon::AlignLeft.id().into()), |ui| paragraph(app, ui));
-    row.group(RibbonGroup::new("home.picture", Word::plain(tl!("Picture")), Icon::Picture.id().into()), |ui| {
+    row.group(RibbonGroup::new("home.clipboard", Word::plain(tl!("Clipboard")), Icon::Paste.id().into()).inline(), |ui| clipboard(app, ui));
+    row.group(RibbonGroup::new("home.slides", Word::plain(tl!("Slides")), Icon::NewSlide.id().into()).inline(), |ui| slides(app, ui));
+    row.group(RibbonGroup::new("home.font", Word::plain(tl!("Font")), Icon::Fonts.id().into()).inline(), |ui| font(app, ui, &state));
+    row.group(RibbonGroup::new("home.paragraph", Word::plain(tl!("Paragraph")), Icon::AlignLeft.id().into()).inline(), |ui| paragraph(app, ui));
+    row.group(RibbonGroup::new("home.picture", Word::plain(tl!("Picture")), Icon::Picture.id().into()).inline(), |ui| {
         Button::command("app.insertPictureDialog")
             .label(Word::plain(tl!("Picture")))
             .icon(Icon::Picture.id())
@@ -462,8 +462,8 @@ pub(crate) fn home(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         apply_fill(app, pick);
     }
     galleries::apply_line_answer(app, SHAPE_OUTLINE_KEY);
-    row.group(RibbonGroup::new("home.drawing", Word::plain(tl!("Drawing")), Icon::Shapes.id().into()), |ui| drawing(app, ui));
-    row.group(RibbonGroup::new("home.editing", Word::plain(tl!("Editing")), Icon::Search.id().into()), |ui| {
+    row.group(RibbonGroup::new("home.drawing", Word::plain(tl!("Drawing")), Icon::Shapes.id().into()).inline(), |ui| drawing(app, ui));
+    row.group(RibbonGroup::new("home.editing", Word::plain(tl!("Editing")), Icon::Search.id().into()).inline(), |ui| {
         Stack::new().gap(Gap::None).show(ui, |ui, _| {
             Button::command("app.find").label(Word::plain(tl!("Find"))).icon(Icon::Search.id()).show(ui);
             Button::command("app.replace").label(Word::plain(tl!("Replace"))).icon(Icon::Spelling.id()).show(ui);
@@ -482,7 +482,7 @@ pub(crate) fn home(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .arrangement(Arrangement::Stacked)
             .show(ui);
     });
-    row.group(RibbonGroup::new("home.designer", Word::plain(tl!("Design Ideas")), Icon::DesignIdeas.id().into()), |ui| {
+    row.group(RibbonGroup::new("home.designer", Word::plain(tl!("Design Ideas")), Icon::DesignIdeas.id().into()).inline(), |ui| {
         Button::command(CommandRef::with_params("view.pane", json!({"pane": "designer"})))
             .label(Word::plain(tl!("Design Ideas")))
             .icon(Icon::DesignIdeas.id())

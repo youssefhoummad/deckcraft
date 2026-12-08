@@ -24,7 +24,7 @@ use serde_json::{Value, json};
 
 /// Opens the picture adjustment, style, border, crop and size groups.
 pub(crate) fn picture_format(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
-    row.group(RibbonGroup::new("picture.adjust", tl!("Adjust"), Icon::Corrections.id().into()), |ui| {
+    row.group(RibbonGroup::new("picture.adjust", tl!("Adjust"), Icon::Corrections.id().into()).inline(), |ui| {
         let opener = Button::new(tl!("Remove\nBackground"))
             .enabled(resolve(ui.ctx(), "picture.removeBackground").enabled)
             .icon(Icon::RemoveBackground.id())
@@ -150,7 +150,7 @@ pub(crate) fn picture_format(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
                 .show(ui, |ui, cx| compress_options(app, ui, cx));
         });
     });
-    row.group(RibbonGroup::new("picture.styles", tl!("Picture Styles"), Icon::QuickStyles.id().into()), |ui| {
+    row.group(RibbonGroup::new("picture.styles", tl!("Picture Styles"), Icon::QuickStyles.id().into()).inline(), |ui| {
         use deckcraft_engine::cmd::picture_style::{STYLES, look};
         let styles: Vec<_> = STYLES.iter().map(|(id, label)| ((*id).to_owned(), (*label).to_owned())).collect();
         let paints: Vec<_> = styles.iter().map(|(id, _)| move |cx: &ContentPainterCx<'_>, rect| paint_picture_style(cx, rect, look(id))).collect();
@@ -181,7 +181,7 @@ pub(crate) fn picture_format(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     let border_key = "ribbon.pictureFormat.pictureBorder";
     // Answers outlive the menu body. Taking them outside group measurement consumes each once across repeated passes.
     apply_line_answer(app, border_key);
-    row.group(RibbonGroup::new("picture.border", tl!("Picture Border"), Icon::QuickStyles.id().into()), |ui| {
+    row.group(RibbonGroup::new("picture.border", tl!("Picture Border"), Icon::QuickStyles.id().into()).inline(), |ui| {
         SplitButton::<()>::command(
             CommandRef::with_params("shape.line", json!({"color": "#000000", "width": 1.0})),
             SplitMenu::Body(Box::new(|ui, cx| line_menu(app, ui, cx, border_key))),
@@ -201,7 +201,7 @@ pub(crate) fn picture_format(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .show(ui);
     });
     arrange_group(app, row);
-    row.group(RibbonGroup::new("picture.crop", tl!("Crop"), Icon::Crop.id().into()), |ui| {
+    row.group(RibbonGroup::new("picture.crop", tl!("Crop"), Icon::Crop.id().into()).inline(), |ui| {
         let opener = Button::new(tl!("Crop"))
             .icon(Icon::Crop.id())
             .arrangement(Arrangement::Stacked)

@@ -99,7 +99,7 @@ fn align_to_slide(choice: Option<&(Vec<ShapeId>, bool)>, selection: &[ShapeId]) 
 
 /// Render ordering, align, group/ungroup, and rotate controls for the current selection.
 pub(crate) fn arrange_group(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
-    row.group(RibbonGroup::new("arrange", tl!("Arrange"), IconSpec::from(Icon::AlignObjects.id())), |ui| {
+    row.group(RibbonGroup::new("arrange", tl!("Arrange"), IconSpec::from(Icon::AlignObjects.id())).inline(), |ui| {
         for (id, label, icon, options) in [
             (
                 "arrange.bringForward",
@@ -174,7 +174,7 @@ pub(crate) fn size_group(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         deckcraft_geom::Unit::Pixels => UnitKind::Pixels,
     };
     let lengths = LengthUnits::new(UnitKind::Points, shown, 72.0);
-    row.group(RibbonGroup::new("size", tl!("Size"), IconSpec::from(Icon::SlideSize.id())), |ui| {
+    row.group(RibbonGroup::new("size", tl!("Size"), IconSpec::from(Icon::SlideSize.id())).inline(), |ui| {
         Stack::new().show(ui, |ui, _| {
             for (label, param, initial) in [("Height", "h", bx.map(|x| x.h)), ("Width", "w", bx.map(|x| x.w))] {
                 // `param` keeps the field's identity; only the caption follows the language.

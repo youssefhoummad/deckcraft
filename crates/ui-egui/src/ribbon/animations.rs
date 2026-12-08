@@ -24,7 +24,7 @@ pub(crate) fn animations(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         let id = d.selection.shapes.first()?;
         slide.animations.iter().find(|a| a.shape == *id).cloned()
     });
-    row.group(RibbonGroup::new("preview", tl!("Preview"), Icon::Preview.id().into()), |ui| {
+    row.group(RibbonGroup::new("preview", tl!("Preview"), Icon::Preview.id().into()).inline(), |ui| {
         ToggleButton::command("animation.preview")
             .label(tl!("Preview"))
             .icon(Icon::Preview.id())
@@ -32,7 +32,7 @@ pub(crate) fn animations(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .tooltip(tl!("Play this slide's animations on the canvas"))
             .show(ui);
     });
-    row.group(RibbonGroup::new("animations", tl!("Animation"), Icon::AnimEntrance.id().into()), |ui| {
+    row.group(RibbonGroup::new("animations", tl!("Animation"), Icon::AnimEntrance.id().into()).inline(), |ui| {
         ui.horizontal(|ui| {
             let quick: Vec<_> = deckcraft_model::anim::ANIMATIONS
                 .iter()
@@ -127,7 +127,7 @@ pub(crate) fn animations(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             });
         });
     });
-    row.group(RibbonGroup::new("advanced-animation", "Advanced Animation", Icon::AddAnimation.id().into()), |ui| {
+    row.group(RibbonGroup::new("advanced-animation", "Advanced Animation", Icon::AddAnimation.id().into()).inline(), |ui| {
         ui.horizontal(|ui| {
             let button = Button::new(tl!("Add\nAnimation"))
                 .icon(Icon::AddAnimation.id())
@@ -187,7 +187,7 @@ pub(crate) fn animations(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             );
         });
     });
-    row.group(RibbonGroup::new("timing", tl!("Timing"), Icon::Duration.id().into()), |ui| {
+    row.group(RibbonGroup::new("timing", tl!("Timing"), Icon::Duration.id().into()).inline(), |ui| {
         let starts = [
             Entry::new("onClick".to_string(), tl!("On Click")),
             Entry::new("withPrevious".to_string(), tl!("With Previous")),
