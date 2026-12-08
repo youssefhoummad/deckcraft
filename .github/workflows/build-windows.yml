@@ -1,0 +1,64 @@
+name: Build Windows (one-line ribbon)
+on:
+  push:
+    branches: [ci-release]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      DECKCRAFT_TRIAL: 0.20.0-ribbon.1
+      TRIAL_TAG: deckcraft-ribbon-trial-1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch craft-libs at the pinned revision and apply the ribbon patch
+        shell: bash
+        run: |
+          git clone https://github.com/storytold/craft-libs ../craft-libs
+          git -C ../craft-libs checkout ad10c35ae545f0fb816364381a1a8154012b2359
+          git -C ../craft-libs apply "$GITHUB_WORKSPACE/patches/craft-libs-ribbon.patch"
+          cat patches/cargo-patch.toml >> Cargo.toml
+      - name: Embed translations and fonts
+        shell: bash
+        run: |
+          git clone https://github.com/storytold/craft-i18n craft-i18n
+          git -C craft-i18n checkout bfed1eb8df6f6fa9afe6e1c6b4683e110fd9560d
+          git clone https://github.com/storytold/craft-fonts craft-fonts
+          git -C craft-fonts checkout 37827adc41fd165f9a9234ac40f94dbad353aa69
+          grep -v -E "[|] (Jpan|Hans|Hang)" craft-fonts/fonts/manifest.txt > /tmp/manifest.txt && cp /tmp/manifest.txt craft-fonts/fonts/manifest.txt
+          echo "CRAFT_I18N_DIR=$GITHUB_WORKSPACE/craft-i18n" >> "$GITHUB_ENV"
+          echo "CRAFT_I18N_REQUIRED=1" >> "$GITHUB_ENV"
+          echo "CRAFT_FONTS_DIR=$GITHUB_WORKSPACE/craft-fonts" >> "$GITHUB_ENV"
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build
+        run: cargo build --release -p deckcraft
+      - name: Package private trial release
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist/DeckCraft-ribbon-trial | Out-Null
+          Copy-Item target/release/deckcraft.exe dist/DeckCraft-ribbon-trial/
+          Copy-Item LICENSE-MIT,LICENSE-APACHE,NOTICE,ATTRIBUTION.md dist/DeckCraft-ribbon-trial/
+          Copy-Item crates/ui-egui/icons/microsoft/LICENSE dist/DeckCraft-ribbon-trial/Microsoft-Fluent-LICENSE.txt
+          @"
+          DeckCraft $env:DECKCRAFT_TRIAL trial, Windows x64
+          Source commit: $env:GITHUB_SHA
+          Extract the entire folder, then open deckcraft.exe.
+          This is an unsigned custom build, not a Microsoft product.
+          Built on upstream DeckCraft main (680f2bb) with the one-line ribbon and the Fluent look.
+          Exact parity with current PowerPoint is NOT verified.
+          "@ | Set-Content dist/DeckCraft-ribbon-trial/README.txt
+          Compress-Archive -Path dist/DeckCraft-ribbon-trial -DestinationPath dist/DeckCraft-$env:DECKCRAFT_TRIAL-windows-x64.zip
+          Get-FileHash dist/DeckCraft-$env:DECKCRAFT_TRIAL-windows-x64.zip -Algorithm SHA256 | Format-List
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deckcraft-windows-zip
+          path: dist/DeckCraft-${{ env.DECKCRAFT_TRIAL }}-windows-x64.zip
+          compression-level: 0
+      - name: Publish private trial release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$TRIAL_TAG" "dist/DeckCraft-$DECKCRAFT_TRIAL-windows-x64.zip" --target "$GITHUB_SHA" --prerelease --title "DeckCraft $DECKCRAFT_TRIAL trial" --notes "Windows x64 trial, built on upstream storytold/deckcraft main (680f2bb) with the one-line ribbon, Fluent colours with a PowerPoint orange accent, and Microsoft Fluent icons. Checked on Linux CI screenshots only; please test on Windows. Source commit: $GITHUB_SHA. Unsigned custom build; extract the ZIP and run deckcraft.exe."
