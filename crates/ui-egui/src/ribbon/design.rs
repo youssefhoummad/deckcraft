@@ -42,14 +42,9 @@ pub(crate) fn design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
                 cx.request_close();
             }
         };
-        let output = Gallery::new(tl!("Themes"), &items, selected.as_ref())
-            .tiles(7, 3)
-            .thumb(ThumbSize::Small)
-            .aspect(ThumbAspect::new(3, 2))
-            .caption(CaptionPlace::None)
-            .more(GalleryMore::Body(&mut more))
-            .show(ui);
-        if let Some(name) = output.picked.and_then(|i| names.get(i).cloned()).or(more_pick) {
+        let button = Button::new(tl!("Themes")).icon(Icon::Themes.id()).arrangement(Arrangement::Inline).popup(PopupKind::Menu).show(ui);
+        Menu::new(tl!("Themes")).opened_by(&button.response, Trigger::Click).show(ui, |ui, cx| more(ui, cx));
+        if let Some(name) = more_pick {
             let _ = app.run("design.theme", json!({"name": name}));
         }
         // PLAN: plan error: design.browseTheme requires import data; the picker command is app.browseThemeDialog.
@@ -70,14 +65,18 @@ pub(crate) fn design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .map(|(i, (th, paint))| GalleryItem { key: i, label: th.colors.name.clone().into(), face: GalleryFace::Paint(&**paint) })
             .collect();
         row.group(RibbonGroup::new("variants", tl!("Variants"), Icon::Themes.id().into()).inline(), |ui| {
-            if let Some(index) = Gallery::new(tl!("Variants"), &items, current.as_ref())
-                .tiles(4, 2)
-                .thumb(ThumbSize::Small)
-                .aspect(ThumbAspect::new(3, 2))
-                .caption(CaptionPlace::None)
-                .show(ui)
-                .picked
-            {
+            let mut pick = None;
+            let button = Button::new(tl!("Variants")).icon(Icon::Themes.id()).arrangement(Arrangement::Inline).popup(PopupKind::Menu).show(ui);
+            Menu::new(tl!("Variants")).opened_by(&button.response, Trigger::Click).show(ui, |ui, cx| {
+                if let Some(i) = grid_pick(ui, TileGrid::new(tl!("Variants")).card_columns(4), tiles.len(), current, |i| {
+                    let th = &tiles[i];
+                    Tile::new(th.colors.name.clone()).thumb(ThumbAspect::new(3, 2), move |cx, r| paint_theme_tile(cx, r, th))
+                }) {
+                    pick = Some(i);
+                    cx.request_close();
+                }
+            });
+            if let Some(index) = pick {
                 let _ = app.run("design.variant", json!({"index": index}));
             }
         });

@@ -92,14 +92,15 @@ pub(crate) fn animations(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
                     cx.request_close();
                 }
             };
-            let output = Gallery::new(tl!("Animations"), &items, selected.as_ref())
-                .tiles(5, 3)
-                .thumb(ThumbSize::Small)
-                .caption(CaptionPlace::Start)
-                .enabled(has_sel)
-                .more(GalleryMore::Body(&mut more))
-                .show(ui);
-            if let Some(a) = output.picked.and_then(|i| quick.get(i).copied()).or_else(|| more_pick.and_then(|i| all.get(i).copied())) {
+            for (i, x) in quick.iter().take(5).enumerate() {
+                let on = selected == Some(i);
+                if ToggleButton::new(x.1.to_string(), Bind::given(on)).enabled(has_sel).show(ui).clicks > 0 {
+                    let _ = app.run("animation.set", json!({"effect": x.0, "class": x.2.xml()}));
+                }
+            }
+            let abutton = Button::new(tl!("Animations")).icon(Icon::AddAnimation.id()).arrangement(Arrangement::Inline).enabled(has_sel).popup(PopupKind::Menu).show(ui);
+            Menu::new(tl!("Animations")).opened_by(&abutton.response, Trigger::Click).show(ui, |ui, cx| more(ui, cx));
+            if let Some(a) = more_pick.and_then(|i| all.get(i).copied()) {
                 let _ = app.run("animation.set", json!({"effect": a.0, "class": a.2.xml()}));
             }
             let effect_rows = cur.as_ref().map(|c| animation_effect_rows(&c.effect, c.class, Some(c.option.as_str()))).unwrap_or_default();

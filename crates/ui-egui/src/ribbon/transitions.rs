@@ -51,7 +51,7 @@ pub(crate) fn transitions(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     row.group(RibbonGroup::new("transitions", "Transition to This Slide", Icon::EffectOptions.id().into()).inline(), |ui| {
         ui.horizontal(|ui| {
             let list = deckcraft_model::anim::TRANSITIONS;
-            let shown: Vec<_> = list.iter().take(8).collect();
+            let shown: Vec<_> = list.iter().take(12).collect();
             let cats = ["Subtle", "Exciting", "Dynamic Content"];
             let all: Vec<_> = cats.iter().flat_map(|cat| list.iter().filter(move |x| x.2 == *cat)).collect();
             let selected = shown.iter().position(|x| x.0 == kind);
@@ -84,13 +84,15 @@ pub(crate) fn transitions(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
                     cx.request_close();
                 }
             };
-            let output = Gallery::new("Transitions", &items, selected.as_ref())
-                .tiles(6, 3)
-                .thumb(ThumbSize::Small)
-                .caption(CaptionPlace::Start)
-                .more(GalleryMore::Body(&mut more))
-                .show(ui);
-            if let Some(kind) = output.picked.and_then(|i| shown.get(i).map(|x| x.0.to_string())).or(more_pick) {
+            for x in shown.iter().take(6) {
+                let on = x.0 == kind;
+                if ToggleButton::new(x.1.to_string(), Bind::given(on)).show(ui).clicks > 0 {
+                    let _ = app.run("transition.set", json!({"kind": x.0}));
+                }
+            }
+            let tbutton = Button::new(tl!("Transitions")).icon(Icon::EffectOptions.id()).arrangement(Arrangement::Inline).popup(PopupKind::Menu).show(ui);
+            Menu::new(tl!("Transitions")).opened_by(&tbutton.response, Trigger::Click).show(ui, |ui, cx| more(ui, cx));
+            if let Some(kind) = more_pick {
                 let _ = app.run("transition.set", json!({"kind": kind}));
             }
             let options = transition_effect_rows(&kind, cur.as_ref().map(|t| t.option.as_str()));
