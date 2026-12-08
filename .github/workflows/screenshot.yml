@@ -1,6 +1,7 @@
 name: Screenshot (Linux, virtual display)
 on:
-  workflow_dispatch:
+  push:
+    branches: [ci-shots]
 jobs:
   shot:
     runs-on: ubuntu-latest

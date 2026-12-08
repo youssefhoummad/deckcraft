@@ -1,6 +1,7 @@
 name: Check (compile only)
 on:
-  workflow_dispatch:
+  push:
+    branches: [ci-check]
 jobs:
   check:
     runs-on: ubuntu-latest
