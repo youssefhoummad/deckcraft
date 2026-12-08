@@ -8,8 +8,8 @@ jobs:
   build:
     runs-on: windows-latest
     env:
-      DECKCRAFT_TRIAL: 0.20.0-ribbon.1
-      TRIAL_TAG: deckcraft-ribbon-trial-1
+      DECKCRAFT_TRIAL: 0.20.0-ribbon.2
+      TRIAL_TAG: deckcraft-ribbon-trial-2
     steps:
       - uses: actions/checkout@v4
       - name: Fetch craft-libs at the pinned revision and apply the ribbon patch
@@ -61,4 +61,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$TRIAL_TAG" "dist/DeckCraft-$DECKCRAFT_TRIAL-windows-x64.zip" --target "$GITHUB_SHA" --prerelease --title "DeckCraft $DECKCRAFT_TRIAL trial" --notes "Windows x64 trial, built on upstream storytold/deckcraft main (680f2bb) with the one-line ribbon, Fluent colours with a PowerPoint orange accent, and Microsoft Fluent icons. Checked on Linux CI screenshots only; please test on Windows. Source commit: $GITHUB_SHA. Unsigned custom build; extract the ZIP and run deckcraft.exe."
+          gh release create "$TRIAL_TAG" "dist/DeckCraft-$DECKCRAFT_TRIAL-windows-x64.zip" --target "$GITHUB_SHA" --prerelease --title "DeckCraft $DECKCRAFT_TRIAL trial" --notes "Windows x64 trial, built on upstream storytold/deckcraft main (680f2bb) with the one-line ribbon (Design, Transitions and Animations galleries are now dropdown buttons), Fluent colours with a PowerPoint orange accent, and Microsoft Fluent icons. Checked on Linux CI screenshots only; please test on Windows. Source commit: $GITHUB_SHA. Unsigned custom build; extract the ZIP and run deckcraft.exe."
