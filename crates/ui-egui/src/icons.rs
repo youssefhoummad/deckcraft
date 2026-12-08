@@ -177,6 +177,12 @@ icons! {
     DesignIdeas => "design-ideas",
     // Transitions / animations
     Preview => "preview",
+    TrNone => "tr-none",
+    TrMorph => "tr-morph",
+    TrFade => "tr-fade",
+    TrPush => "tr-push",
+    TrWipe => "tr-wipe",
+    TrSplit => "tr-split",
     EffectOptions => "effect-options",
     Sound => "sound",
     Duration => "duration",

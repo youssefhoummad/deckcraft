@@ -226,7 +226,7 @@ fn timing(app: &mut SlideApp, ui: &mut Ui, cur: Option<&deckcraft_model::Animati
                 .range(0.0..=f64::MAX)
                 .step(0.25)
                 .unit("s")
-                .step_arrows(StepArrows::Trailing)
+                .step_arrows(StepArrows::Hidden)
                 .enabled(cur.is_some())
                 .show(ui)
                 .events

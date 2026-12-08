@@ -3,6 +3,12 @@
 /// The Fluent SVG for the icon `name`, when one stands in for the app's own drawing.
 pub(super) fn get(name: &str) -> Option<&'static [u8]> {
     Some(match name {
+        "tr-none" => include_bytes!("../../icons/microsoft/square_20_regular.svg").as_slice(),
+        "tr-morph" => include_bytes!("../../icons/microsoft/shapes_20_regular.svg").as_slice(),
+        "tr-fade" => include_bytes!("../../icons/microsoft/blur_20_regular.svg").as_slice(),
+        "tr-push" => include_bytes!("../../icons/microsoft/arrow_up_20_regular.svg").as_slice(),
+        "tr-wipe" => include_bytes!("../../icons/microsoft/panel_left_contract_20_regular.svg").as_slice(),
+        "tr-split" => include_bytes!("../../icons/microsoft/split_horizontal_20_regular.svg").as_slice(),
         "account" => include_bytes!("../../icons/microsoft/person_20_regular.svg").as_slice(),
         "align-center" => include_bytes!("../../icons/microsoft/text_align_center_20_regular.svg").as_slice(),
         "align-left" => include_bytes!("../../icons/microsoft/text_align_left_20_regular.svg").as_slice(),

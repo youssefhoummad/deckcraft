@@ -86,7 +86,15 @@ pub(crate) fn transitions(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             };
             for x in shown.iter().take(6) {
                 let on = x.0 == kind;
-                if ToggleButton::new(x.1.to_string(), Bind::given(on)).show(ui).clicks > 0 {
+                let icon = match x.0 {
+                    "none" => Icon::TrNone,
+                    "morph" => Icon::TrMorph,
+                    "fade" => Icon::TrFade,
+                    "push" => Icon::TrPush,
+                    "wipe" => Icon::TrWipe,
+                    _ => Icon::TrSplit,
+                };
+                if ToggleButton::new(x.1.to_string(), Bind::given(on)).icon(icon.id()).arrangement(Arrangement::Inline).show(ui).clicks > 0 {
                     let _ = app.run("transition.set", json!({"kind": x.0}));
                 }
             }
@@ -170,7 +178,7 @@ fn timing(app: &mut SlideApp, ui: &mut Ui, cur: Option<&deckcraft_model::Transit
             .range(0.0..=f64::MAX)
             .step(0.25)
             .unit("s")
-            .step_arrows(StepArrows::Trailing)
+            .step_arrows(StepArrows::Hidden)
             .show(ui)
             .events
             .committed()
@@ -195,7 +203,7 @@ fn timing(app: &mut SlideApp, ui: &mut Ui, cur: Option<&deckcraft_model::Transit
             .range(0.0..=f64::MAX)
             .step(1.0)
             .unit("s")
-            .step_arrows(StepArrows::Trailing)
+            .step_arrows(StepArrows::Hidden)
             .show(ui);
         if let Some(seconds) = output.events.committed().and_then(|value| *value) {
             let _ = app.run("transition.timing", json!({"after": (seconds * 1000.0).round() as u64}));
