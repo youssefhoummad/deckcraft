@@ -28,7 +28,7 @@ pub(crate) fn picture_format(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         let opener = Button::new(tl!("Remove\nBackground"))
             .enabled(resolve(ui.ctx(), "picture.removeBackground").enabled)
             .icon(Icon::RemoveBackground.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .trailing_icon(DisclosureGlyph::menu_button())
             .popup(PopupKind::Menu)
             .show(ui);
@@ -45,7 +45,7 @@ pub(crate) fn picture_format(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         });
         let opener = Button::new(tl!("Corrections"))
             .icon(Icon::Corrections.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .trailing_icon(DisclosureGlyph::menu_button())
             .popup(PopupKind::Menu)
             .show(ui);
@@ -67,7 +67,7 @@ pub(crate) fn picture_format(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         });
         let opener = Button::new(tl!("Color"))
             .icon(Icon::ColorAdjust.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .trailing_icon(DisclosureGlyph::menu_button())
             .popup(PopupKind::Menu)
             .show(ui);
@@ -105,7 +105,7 @@ pub(crate) fn picture_format(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         let opener = Button::new(tl!("Artistic\nEffects"))
             .enabled(resolve(ui.ctx(), "picture.artisticEffect").enabled)
             .icon(Icon::ArtisticEffects.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .trailing_icon(DisclosureGlyph::menu_button())
             .popup(PopupKind::Menu)
             .show(ui);
@@ -122,7 +122,7 @@ pub(crate) fn picture_format(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         });
         let opener = Button::new(tl!("Transparency"))
             .icon(Icon::Transparency.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .trailing_icon(DisclosureGlyph::menu_button())
             .popup(PopupKind::Menu)
             .show(ui);
@@ -187,7 +187,7 @@ pub(crate) fn picture_format(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             SplitMenu::Body(Box::new(|ui, cx| line_menu(app, ui, cx, border_key))),
         )
         .label(tl!("Picture Border"))
-        .arrangement(Arrangement::Stacked)
+        .arrangement(Arrangement::Inline)
         .icon(IconSpec::svg(Icon::QuickStyles.id()).with_mark(IconMark::weighted_bar(DataColor::from(Color32::BLACK), 3.5)))
         .show(ui);
         Button::command(CommandRef::with_params("picture.style", json!({"style": "none"})))
@@ -197,14 +197,14 @@ pub(crate) fn picture_format(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         Button::command(CommandRef::with_params("app.dialog", json!({"id": "altText"})))
             .icon(Icon::AltText.id())
             .label(tl!("Alt\nText"))
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
     });
     arrange_group(app, row);
     row.group(RibbonGroup::new("picture.crop", tl!("Crop"), Icon::Crop.id().into()).inline(), |ui| {
         let opener = Button::new(tl!("Crop"))
             .icon(Icon::Crop.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .trailing_icon(DisclosureGlyph::menu_button())
             .popup(PopupKind::Menu)
             .show(ui);

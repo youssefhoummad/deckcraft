@@ -121,7 +121,7 @@ pub(crate) fn table_design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     row.group(RibbonGroup::new("table.borders", "Borders", Icon::Borders.id().into()).inline(), |ui| {
         let opener = Button::new(tl!("Borders"))
             .icon(Icon::Borders.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .trailing_icon(DisclosureGlyph::menu_button())
             .popup(PopupKind::Menu)
             .show(ui);
@@ -177,7 +177,7 @@ pub(crate) fn table_design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     });
     row.group(RibbonGroup::new("table.draw", "Draw Borders", Icon::Pencil.id().into()).inline(), |ui| {
         for (icon, label, kind) in draw_borders() {
-            ToggleButton::command(states::tool_ref(&kind, true)).icon(icon.id()).label(tl!(label)).arrangement(Arrangement::Stacked).show(ui);
+            ToggleButton::command(states::tool_ref(&kind, true)).icon(icon.id()).label(tl!(label)).arrangement(Arrangement::Inline).show(ui);
         }
     });
 }
@@ -245,7 +245,7 @@ pub(crate) fn table_layout(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     row.group(RibbonGroup::new("table.rows", "Rows & Columns", Icon::InsertAbove.id().into()).inline(), |ui| {
         let opener = Button::new(tl!("Delete"))
             .icon(Icon::DeleteTable.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .trailing_icon(DisclosureGlyph::menu_button())
             .popup(PopupKind::Menu)
             .show(ui);
@@ -262,12 +262,12 @@ pub(crate) fn table_layout(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             (Icon::InsertLeft, "Insert\nLeft", "table.insertColumnLeft"),
             (Icon::InsertRight, "Insert\nRight", "table.insertColumnRight"),
         ] {
-            Button::command(id).icon(icon.id()).label(tl!(label)).arrangement(Arrangement::Stacked).show(ui);
+            Button::command(id).icon(icon.id()).label(tl!(label)).arrangement(Arrangement::Inline).show(ui);
         }
     });
     row.group(RibbonGroup::new("table.merge", "Merge", Icon::MergeCells.id().into()).inline(), |ui| {
         for (icon, label, id) in [(Icon::MergeCells, "Merge\nCells", "table.merge"), (Icon::SplitCells, "Split\nCells", "table.split")] {
-            Button::command(id).icon(icon.id()).label(tl!(label)).arrangement(Arrangement::Stacked).show(ui);
+            Button::command(id).icon(icon.id()).label(tl!(label)).arrangement(Arrangement::Inline).show(ui);
         }
     });
     row.group(RibbonGroup::new("table.distribute", "Cell Size", Icon::DistributeV.id().into()).inline(), |ui| {

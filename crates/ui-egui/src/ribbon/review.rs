@@ -12,40 +12,40 @@ pub(crate) fn review(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         Button::command(CommandRef::with_params("app.dialog", json!({"id": "spelling"})))
             .icon(Icon::Spelling.id())
             .label(tl!("Spelling"))
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
-        Button::command("review.thesaurusPane").icon(Icon::Thesaurus.id()).label(tl!("Thesaurus")).arrangement(Arrangement::Stacked).show(ui);
+        Button::command("review.thesaurusPane").icon(Icon::Thesaurus.id()).label(tl!("Thesaurus")).arrangement(Arrangement::Inline).show(ui);
     });
     row.group(RibbonGroup::new("review.accessibility", "Accessibility", Icon::Accessibility.id().into()).inline(), |ui| {
         Button::command(CommandRef::with_params("app.dialog", json!({"id": "accessibility"})))
             .icon(Icon::Accessibility.id())
             .label(crate::i18n::t_flat("Check Accessibility"))
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
     });
     row.group(RibbonGroup::new("review.language", "Language", Icon::Language.id().into()).inline(), |ui| {
         Button::new(tl!("Translate"))
             .icon(Icon::Translate.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .enabled(false)
             .tooltip(TooltipSpec::new(tl!("Translate")).disabled_text(tl!("Translation needs a language model (not bundled)")))
             .show(ui);
         Button::command(CommandRef::with_params("app.dialog", json!({"id": "language"})))
             .icon(Icon::Language.id())
             .label(tl!("Language"))
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
     });
     row.group(RibbonGroup::new("review.compare", "Compare", Icon::Compare.id().into()).inline(), |ui| {
-        Button::command("app.compareDialog").icon(Icon::Compare.id()).label(tl!("Compare")).arrangement(Arrangement::Stacked).show(ui);
+        Button::command("app.compareDialog").icon(Icon::Compare.id()).label(tl!("Compare")).arrangement(Arrangement::Inline).show(ui);
         let comparing = commands::resolve(ui.ctx(), "review.endCompare").enabled;
         Button::command(CommandRef::with_params("review.accept", json!({"all": true})))
             .icon(Icon::Check.id())
             .label(crate::i18n::t_flat("Accept All"))
             .enabled(comparing)
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
-        if Button::command("review.endCompare").icon(Icon::Close.id()).label(tl!("End Review")).arrangement(Arrangement::Stacked).show(ui).clicked()
+        if Button::command("review.endCompare").icon(Icon::Close.id()).label(tl!("End Review")).arrangement(Arrangement::Inline).show(ui).clicked()
             && app.ui.pane.as_deref() == Some("revisions")
         {
             // The pane close follows End Review in the bound command's dispatch queue.
@@ -56,7 +56,7 @@ pub(crate) fn review(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         Button::command(CommandRef::with_params("app.dialog", json!({"id": "comment"})))
             .icon(Icon::NewComment.id())
             .label(tl!("New Comment"))
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
         Stack::new().show(ui, |ui, _| {
             let params = match app.ui.comment_focus {
@@ -66,11 +66,11 @@ pub(crate) fn review(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             Button::command(CommandRef::with_params("comment.prev", params.clone())).icon(Icon::PrevComment.id()).label(tl!("Previous")).show(ui);
             Button::command(CommandRef::with_params("comment.next", params)).icon(Icon::NextComment.id()).label(tl!("Next")).show(ui);
         });
-        Button::command("comment.delete").icon(Icon::DeleteComment.id()).label(tl!("Delete")).arrangement(Arrangement::Stacked).show(ui);
+        Button::command("comment.delete").icon(Icon::DeleteComment.id()).label(tl!("Delete")).arrangement(Arrangement::Inline).show(ui);
         ToggleButton::command(CommandRef::with_params("view.pane", json!({"pane": "comments", "toggle": true})))
             .icon(Icon::ShowComments.id())
             .label(crate::i18n::t_flat("Show Comments"))
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
     });
 }

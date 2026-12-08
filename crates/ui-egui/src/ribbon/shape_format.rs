@@ -87,7 +87,7 @@ pub(crate) fn shape_format(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     row.group(RibbonGroup::new("shapeFormat.insert", "Insert Shapes", Icon::Shapes.id().into()).inline(), |ui| {
         let response = Button::new(tl!("Shapes"))
             .icon(Icon::Shapes.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .trailing_icon(DisclosureGlyph::menu_button())
             .popup(PopupKind::Menu)
             .show(ui);
@@ -96,10 +96,10 @@ pub(crate) fn shape_format(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
                 let _ = app.run("tool.set", json!({"kind": "shape", "preset": preset}));
             }
         });
-        Button::command("insert.textBox").icon(Icon::TextBox.id()).label(tl!("Text Box")).arrangement(Arrangement::Stacked).show(ui);
+        Button::command("insert.textBox").icon(Icon::TextBox.id()).label(tl!("Text Box")).arrangement(Arrangement::Inline).show(ui);
         let response = Button::new(crate::i18n::t_flat("Edit Shape"))
             .icon(Icon::EditShape.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .enabled(commands::resolve(ui.ctx(), "shape.fill").enabled)
             .trailing_icon(DisclosureGlyph::menu_button())
             .popup(PopupKind::Menu)
@@ -116,7 +116,7 @@ pub(crate) fn shape_format(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         });
         let response = Button::new(tl!("Merge Shapes"))
             .icon(Icon::MergeShapes.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .enabled(commands::resolve(ui.ctx(), "shape.merge").enabled)
             .tooltip(TooltipSpec::new(tl!("Merge Shapes")))
             .trailing_icon(DisclosureGlyph::menu_button())
@@ -131,7 +131,7 @@ pub(crate) fn shape_format(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     row.group(RibbonGroup::new("shapeFormat.styles", "Shape Styles", Icon::QuickStyles.id().into()).inline(), |ui| {
         let response = Button::new(crate::i18n::t_flat("Shape Styles"))
             .icon(Icon::QuickStyles.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .enabled(commands::resolve(ui.ctx(), "shape.fill").enabled)
             .trailing_icon(DisclosureGlyph::menu_button())
             .popup(PopupKind::Menu)
@@ -228,7 +228,7 @@ pub(crate) fn shape_format(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         Button::command(CommandRef::with_params("app.dialog", json!({"id": "altText"})))
             .icon(Icon::AltText.id())
             .label(tl!("Alt Text"))
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
     });
     arrange_group(app, row);
@@ -237,7 +237,7 @@ pub(crate) fn shape_format(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         Button::command(CommandRef::with_params("view.pane", json!({"pane": "format"})))
             .icon(Icon::FormatBackground.id())
             .label(crate::i18n::t_flat("Format Pane"))
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
     });
 }

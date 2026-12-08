@@ -66,7 +66,7 @@ fn clipboard(app: &mut SlideApp, ui: &mut Ui) {
     let output = SplitButton::command("edit.paste", SplitMenu::Entries(&entries))
         .label(Word::plain(tl!("Paste")))
         .icon(Icon::Paste.id())
-        .arrangement(Arrangement::Stacked)
+        .arrangement(Arrangement::Inline)
         .show(ui);
     if let Some(command) = output.chosen {
         let _ = app.run(command, json!({}));
@@ -107,7 +107,7 @@ fn slides(app: &mut SlideApp, ui: &mut Ui) {
     )
     .label(Word::plain(tl!("New Slide")))
     .icon(Icon::NewSlide.id())
-    .arrangement(Arrangement::Stacked)
+    .arrangement(Arrangement::Inline)
     .show(ui);
     Stack::new().gap(Gap::None).show(ui, |ui, _| {
         let layout = Button::new(Word::plain(tl!("Layout")))
@@ -378,7 +378,7 @@ fn paragraph(app: &mut SlideApp, ui: &mut Ui) {
 fn drawing(app: &mut SlideApp, ui: &mut Ui) {
     let shapes = Button::new(Word::plain(tl!("Shapes")))
         .icon(Icon::Shapes.id())
-        .arrangement(Arrangement::Stacked)
+        .arrangement(Arrangement::Inline)
         .trailing_icon(DisclosureGlyph::menu_button())
         .popup(PopupKind::Menu)
         .enabled(commands::resolve(ui.ctx(), "shape.insert").enabled)
@@ -388,10 +388,10 @@ fn drawing(app: &mut SlideApp, ui: &mut Ui) {
             let _ = app.run("tool.set", json!({"kind": "shape", "preset": preset}));
         }
     });
-    Button::command("insert.textBox").label(Word::plain(tl!("Text Box"))).icon(Icon::TextBox.id()).arrangement(Arrangement::Stacked).show(ui);
+    Button::command("insert.textBox").label(Word::plain(tl!("Text Box"))).icon(Icon::TextBox.id()).arrangement(Arrangement::Inline).show(ui);
     let arrange = Button::new(Word::plain(tl!("Arrange")))
         .icon(Icon::Arrange.id())
-        .arrangement(Arrangement::Stacked)
+        .arrangement(Arrangement::Inline)
         .trailing_icon(DisclosureGlyph::menu_button())
         .popup(PopupKind::Menu)
         .enabled(commands::resolve(ui.ctx(), "shape.fill").enabled)
@@ -399,7 +399,7 @@ fn drawing(app: &mut SlideApp, ui: &mut Ui) {
     Menu::new(Word::plain(tl!("Arrange"))).opened_by(&arrange.response, Trigger::Click).show(ui, |ui, cx| arrange_menu(app, ui, cx));
     let styles = Button::new(Word::plain(tl!("Quick Styles")))
         .icon(Icon::QuickStyles.id())
-        .arrangement(Arrangement::Stacked)
+        .arrangement(Arrangement::Inline)
         .trailing_icon(DisclosureGlyph::menu_button())
         .popup(PopupKind::Menu)
         .enabled(commands::resolve(ui.ctx(), "shape.fill").enabled)
@@ -455,7 +455,7 @@ pub(crate) fn home(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         Button::command("app.insertPictureDialog")
             .label(Word::plain(tl!("Picture")))
             .icon(Icon::Picture.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
     });
     if let Some(pick) = take_color_answer(app, SHAPE_FILL_KEY) {
@@ -479,14 +479,14 @@ pub(crate) fn home(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         Button::command(CommandRef::with_params("view.pane", json!({"pane": "selection"})))
             .label(crate::i18n::t_flat("Selection Pane"))
             .icon(Icon::SelectionPane.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
     });
     row.group(RibbonGroup::new("home.designer", Word::plain(tl!("Design Ideas")), Icon::DesignIdeas.id().into()).inline(), |ui| {
         Button::command(CommandRef::with_params("view.pane", json!({"pane": "designer"})))
             .label(Word::plain(tl!("Design Ideas")))
             .icon(Icon::DesignIdeas.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
     });
 }

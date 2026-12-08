@@ -26,12 +26,12 @@ fn master_checks(app: &SlideApp) -> (bool, bool, bool) {
 pub(crate) fn slide_master(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     let (preserve, title, footers) = master_checks(app);
     row.group(RibbonGroup::new("master.layouts", "Edit Master", Icon::NewSlide.id().into()).inline(), |ui| {
-        Button::command("master.insertLayout").icon(Icon::NewSlide.id()).label(tl!("Insert Layout")).arrangement(Arrangement::Stacked).show(ui);
-        Button::command("master.deleteLayout").icon(Icon::DeleteSlide.id()).label(tl!("Delete")).arrangement(Arrangement::Stacked).show(ui);
+        Button::command("master.insertLayout").icon(Icon::NewSlide.id()).label(tl!("Insert Layout")).arrangement(Arrangement::Inline).show(ui);
+        Button::command("master.deleteLayout").icon(Icon::DeleteSlide.id()).label(tl!("Delete")).arrangement(Arrangement::Inline).show(ui);
         Button::command(CommandRef::with_params("app.dialog", json!({"id": "renameLayout"})))
             .icon(Icon::Layout.id())
             .label(tl!("Rename"))
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
     });
     row.group(RibbonGroup::new("master.options", "Master Layout", Icon::Layout.id().into()).inline(), |ui| {
@@ -50,7 +50,7 @@ pub(crate) fn slide_master(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     row.group(RibbonGroup::new("master.placeholders", tl!("Insert Placeholder"), Icon::Table.id().into()).inline(), |ui| {
         let opener = Button::new(tl!("Insert Placeholder"))
             .icon(Icon::Table.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .trailing_icon(DisclosureGlyph::menu_button())
             .show(ui);
         Menu::new(tl!("Insert Placeholder")).opened_by(&opener.response, Trigger::Click).show(ui, |ui, cx| {
@@ -66,7 +66,7 @@ pub(crate) fn slide_master(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     row.group(RibbonGroup::new("master.themes", tl!("Themes"), Icon::Themes.id().into()).inline(), |ui| {
         let opener = Button::new(tl!("Themes"))
             .icon(Icon::Themes.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .trailing_icon(DisclosureGlyph::menu_button())
             .show(ui);
         Menu::new(tl!("Themes")).opened_by(&opener.response, Trigger::Click).show(ui, |ui, cx| {
@@ -83,14 +83,14 @@ pub(crate) fn slide_master(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         Button::command(CommandRef::with_params("view.pane", json!({"pane": "background"})))
             .icon(Icon::FormatBackground.id())
             .label(crate::i18n::t_flat("Background Styles"))
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
     });
     row.group(RibbonGroup::new("master.close", tl!("Close"), Icon::Close.id().into()).inline(), |ui| {
         Button::command("view.closeMaster")
             .icon(Icon::Close.id())
             .label(crate::i18n::t_flat("Close Master View"))
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
     });
 }
@@ -121,14 +121,14 @@ pub(crate) fn notes_master(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         Button::command(CommandRef::with_params("view.pane", json!({"pane": "background"})))
             .icon(Icon::FormatBackground.id())
             .label(crate::i18n::t_flat("Background Styles"))
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
     });
     row.group(RibbonGroup::new("notes.close", tl!("Close"), Icon::Close.id().into()).inline(), |ui| {
         Button::command("view.closeMaster")
             .icon(Icon::Close.id())
             .label(crate::i18n::t_flat("Close Master View"))
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
     });
 }
@@ -138,7 +138,7 @@ pub(crate) fn handout_master(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     row.group(RibbonGroup::new("handout.layout", "Page Layout", Icon::Layout.id().into()).inline(), |ui| {
         let opener = Button::new(format!("Slides Per Page: {}", app.ui.handout_per_page))
             .icon(Icon::Layout.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .trailing_icon(DisclosureGlyph::menu_button())
             .show(ui);
         Menu::new("Slides Per Page").opened_by(&opener.response, Trigger::Click).show(ui, |ui, cx| {
@@ -178,14 +178,14 @@ pub(crate) fn handout_master(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         Button::command(CommandRef::with_params("view.pane", json!({"pane": "background"})))
             .icon(Icon::FormatBackground.id())
             .label(crate::i18n::t_flat("Background Styles"))
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
     });
     row.group(RibbonGroup::new("handout.close", tl!("Close"), Icon::Close.id().into()).inline(), |ui| {
         Button::command("view.closeMaster")
             .icon(Icon::Close.id())
             .label(crate::i18n::t_flat("Close Master View"))
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
     });
 }

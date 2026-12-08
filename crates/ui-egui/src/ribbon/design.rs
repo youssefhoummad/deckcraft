@@ -82,7 +82,7 @@ pub(crate) fn design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     }
     row.group(RibbonGroup::new("theme-options", "Customize", Icon::Colors.id().into()).inline(), |ui| {
         ui.horizontal(|ui| {
-            let button = Button::new(tl!("Colors")).icon(Icon::Colors.id()).arrangement(Arrangement::Stacked).popup(PopupKind::Menu).show(ui);
+            let button = Button::new(tl!("Colors")).icon(Icon::Colors.id()).arrangement(Arrangement::Inline).popup(PopupKind::Menu).show(ui);
             Menu::new(tl!("Colors")).opened_by(&button.response, Trigger::Click).show(ui, |ui, _| {
                 for (i, cs) in deckcraft_model::theme::builtin_color_schemes().into_iter().enumerate() {
                     let colors = cs.colors;
@@ -103,7 +103,7 @@ pub(crate) fn design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
                     let _ = app.run("design.colors", json!({}));
                 }
             });
-            let button = Button::new(tl!("Fonts")).icon(Icon::Fonts.id()).arrangement(Arrangement::Stacked).popup(PopupKind::Menu).show(ui);
+            let button = Button::new(tl!("Fonts")).icon(Icon::Fonts.id()).arrangement(Arrangement::Inline).popup(PopupKind::Menu).show(ui);
             Menu::new(tl!("Fonts")).opened_by(&button.response, Trigger::Click).show(ui, |ui, _| {
                 for fs in deckcraft_model::theme::builtin_font_schemes() {
                     if MenuItem::new(fs.name.clone()).detail(format!("{} / {}", fs.major.latin, fs.minor.latin)).show(ui).ran {
@@ -114,7 +114,7 @@ pub(crate) fn design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
                     let _ = app.run("design.fonts", json!({}));
                 }
             });
-            let button = Button::new(tl!("Effects")).icon(Icon::ShapeEffects.id()).arrangement(Arrangement::Stacked).popup(PopupKind::Menu).show(ui);
+            let button = Button::new(tl!("Effects")).icon(Icon::ShapeEffects.id()).arrangement(Arrangement::Inline).popup(PopupKind::Menu).show(ui);
             Menu::new(tl!("Effects")).opened_by(&button.response, Trigger::Click).show(ui, |ui, _| {
                 for fs in deckcraft_model::theme::builtin_format_schemes() {
                     if MenuItem::new(fs.name.clone()).show(ui).ran {
@@ -124,7 +124,7 @@ pub(crate) fn design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             });
             let button = Button::new(tl!("Background\nStyles"))
                 .icon(Icon::BackgroundStyles.id())
-                .arrangement(Arrangement::Stacked)
+                .arrangement(Arrangement::Inline)
                 .popup(PopupKind::Menu)
                 .show(ui);
             Menu::new(crate::i18n::t_flat("Background Styles")).opened_by(&button.response, Trigger::Click).show(ui, |ui, cx| {
@@ -165,7 +165,7 @@ pub(crate) fn design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     });
     row.group(RibbonGroup::new("slide-size", tl!("Slide Size"), Icon::SlideSize.id().into()).inline(), |ui| {
         ui.horizontal(|ui| {
-            let button = Button::new(tl!("Slide\nSize")).icon(Icon::SlideSize.id()).arrangement(Arrangement::Stacked).popup(PopupKind::Menu).show(ui);
+            let button = Button::new(tl!("Slide\nSize")).icon(Icon::SlideSize.id()).arrangement(Arrangement::Inline).popup(PopupKind::Menu).show(ui);
             Menu::new(tl!("Slide Size")).opened_by(&button.response, Trigger::Click).show(ui, |ui, _| {
                 for (label, preset) in [("Standard (4:3)", "standard"), ("Widescreen (16:9)", "widescreen")] {
                     if MenuItem::new(tl!(label)).show(ui).ran {
@@ -179,7 +179,7 @@ pub(crate) fn design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             Button::command(CommandRef::with_params("view.pane", json!({"pane": "background"})))
                 .label(tl!("Format\nBackground"))
                 .icon(Icon::FormatBackground.id())
-                .arrangement(Arrangement::Stacked)
+                .arrangement(Arrangement::Inline)
                 .show(ui);
         });
     });
@@ -187,7 +187,7 @@ pub(crate) fn design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         Button::command(CommandRef::with_params("view.pane", json!({"pane": "designer"})))
             .label(tl!("Design\nIdeas"))
             .icon(Icon::DesignIdeas.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
     });
 }

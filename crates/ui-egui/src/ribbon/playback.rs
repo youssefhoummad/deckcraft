@@ -19,13 +19,13 @@ pub(crate) fn playback(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         Button::command("media.toggle")
             .icon(if playing { Icon::Pause } else { Icon::Play }.id())
             .label(if playing { tl!("Pause") } else { tl!("Play") })
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .enabled(m.is_some())
             .show(ui);
         Button::command(CommandRef::with_params("app.dialog", json!({"id": "trim"})))
             .icon(Icon::TrimMedia.id())
             .label(tl!("Trim"))
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
     });
     row.group(RibbonGroup::new("media.options", "Media Options", Icon::Play.id().into()).inline(), |ui| {
@@ -53,7 +53,7 @@ pub(crate) fn playback(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     row.group(RibbonGroup::new("media.volume", "Volume", Icon::Volume.id().into()).inline(), |ui| {
         let opener = Button::new(tl!("Volume"))
             .icon(Icon::Volume.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .trailing_icon(DisclosureGlyph::menu_button())
             .enabled(m.is_some())
             .show(ui);

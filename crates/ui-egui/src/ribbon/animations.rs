@@ -28,7 +28,7 @@ pub(crate) fn animations(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         ToggleButton::command("animation.preview")
             .label(tl!("Preview"))
             .icon(Icon::Preview.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .tooltip(tl!("Play this slide's animations on the canvas"))
             .show(ui);
     });
@@ -108,7 +108,7 @@ pub(crate) fn animations(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             let build = cur.as_ref().map(|c| text_build_id(c.text_build));
             let button = Button::new(tl!("Effect\nOptions"))
                 .icon(Icon::EffectOptions.id())
-                .arrangement(Arrangement::Stacked)
+                .arrangement(Arrangement::Inline)
                 .enabled(cur.is_some())
                 .popup(PopupKind::Menu)
                 .show(ui);
@@ -131,7 +131,7 @@ pub(crate) fn animations(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         ui.horizontal(|ui| {
             let button = Button::new(tl!("Add\nAnimation"))
                 .icon(Icon::AddAnimation.id())
-                .arrangement(Arrangement::Stacked)
+                .arrangement(Arrangement::Inline)
                 .enabled(has_sel)
                 .popup(PopupKind::Menu)
                 .show(ui);
@@ -154,11 +154,11 @@ pub(crate) fn animations(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             Button::command(CommandRef::with_params("view.pane", json!({"pane": "animation"})))
                 .label(tl!("Animation\nPane"))
                 .icon(Icon::AnimationPane.id())
-                .arrangement(Arrangement::Stacked)
+                .arrangement(Arrangement::Inline)
                 .show(ui);
             let button = Button::new(tl!("Trigger"))
                 .icon(Icon::Trigger.id())
-                .arrangement(Arrangement::Stacked)
+                .arrangement(Arrangement::Inline)
                 .enabled(cur.is_some())
                 .popup(PopupKind::Menu)
                 .show(ui);
@@ -179,7 +179,7 @@ pub(crate) fn animations(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             super::home::painter_toggle(
                 app,
                 ui,
-                (Icon::AnimationPainter, Arrangement::Stacked),
+                (Icon::AnimationPainter, Arrangement::Inline),
                 tl!("Animation\nPainter"),
                 "animation.painter",
                 armed,

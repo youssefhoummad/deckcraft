@@ -14,7 +14,7 @@ pub(crate) fn chart_design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     row.group(RibbonGroup::new("chart.design", tl!("Chart"), Icon::ChangeChartType.id().into()).inline(), |ui| {
         let opener = Button::new(tl!("Change Chart Type"))
             .icon(Icon::ChangeChartType.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .trailing_icon(DisclosureGlyph::menu_button())
             .show(ui);
         Menu::new(tl!("Change Chart Type")).opened_by(&opener.response, Trigger::Click).show(ui, |ui, cx| {
@@ -36,7 +36,7 @@ pub(crate) fn chart_design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         Button::command(CommandRef::with_params("app.dialog", json!({"id": "chartData"})))
             .icon(Icon::EditData.id())
             .label(tl!("Edit Data"))
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
     });
     arrange_group(app, row);

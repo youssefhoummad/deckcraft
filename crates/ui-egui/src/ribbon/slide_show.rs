@@ -12,41 +12,41 @@ pub(crate) fn slide_show(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         Button::command("show.start")
             .icon(Icon::PlayFromStart.id())
             .label(crate::i18n::t_flat("Play from Start"))
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
         Button::command("show.fromCurrent")
             .icon(Icon::PlayFromCurrent.id())
             .label(crate::i18n::t_flat("Play from Current Slide"))
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
         ToggleButton::command("show.presenter")
             .icon(Icon::PresenterView.id())
             .label(tl!("Presenter View"))
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
         Button::command(CommandRef::with_params("app.dialog", json!({"id": "customShow"})))
             .icon(Icon::CustomShow.id())
             .label(crate::i18n::t_flat("Custom Show"))
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
     });
     row.group(RibbonGroup::new("slideShow.setup", "Set Up", Icon::SetUpShow.id().into()).inline(), |ui| {
         Button::command(CommandRef::with_params("app.dialog", json!({"id": "setupShow"})))
             .icon(Icon::SetUpShow.id())
             .label(tl!("Set Up Slide Show"))
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
-        ToggleButton::command("slide.hide").icon(Icon::HideSlide.id()).label(tl!("Hide Slide")).arrangement(Arrangement::Stacked).show(ui);
+        ToggleButton::command("slide.hide").icon(Icon::HideSlide.id()).label(tl!("Hide Slide")).arrangement(Arrangement::Inline).show(ui);
     });
     row.group(RibbonGroup::new("slideShow.rehearse", "Rehearse", Icon::RehearseTimings.id().into()).inline(), |ui| {
         Button::command(CommandRef::with_params("show.start", json!({"rehearse": true})))
             .icon(Icon::RehearseTimings.id())
             .label(crate::i18n::t_flat("Rehearse Timings"))
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
         Button::new(tl!("Record"))
             .icon(Icon::Record.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .enabled(false)
             .tooltip(TooltipSpec::new(tl!("Record")).disabled_text(tl!("Recording narration needs audio capture (coming soon)")))
             .show(ui);
@@ -77,24 +77,24 @@ pub(crate) fn record(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     row.group(RibbonGroup::new("record.start", "Start", Icon::Record.id().into()).inline(), |ui| {
         Button::new(tl!("Cameo"))
             .icon(Icon::Cameo.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .enabled(false)
             .tooltip(TooltipSpec::new(tl!("Cameo")).disabled_text(tl!("Camera capture is not available yet")))
             .show(ui);
         Button::command(CommandRef::with_params("show.start", json!({"rehearse": true})))
             .icon(Icon::PlayFromStart.id())
             .label(crate::i18n::t_flat("From Beginning"))
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
         let from = app.session.active().map_or(0, |d| d.selection.slide);
         Button::command(CommandRef::with_params("show.start", json!({"from": from, "rehearse": true})))
             .icon(Icon::PlayFromCurrent.id())
             .label(crate::i18n::t_flat("From Current Slide"))
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
     });
     row.group(RibbonGroup::new("record.help", "Learn More", Icon::Help.id().into()).inline(), |ui| {
-        if Button::new(crate::i18n::t_flat("Learn More")).icon(Icon::Help.id()).arrangement(Arrangement::Stacked).show(ui).clicked() {
+        if Button::new(crate::i18n::t_flat("Learn More")).icon(Icon::Help.id()).arrangement(Arrangement::Inline).show(ui).clicked() {
             app.open_url(deckcraft_engine::links::APP_PAGE);
         }
     });

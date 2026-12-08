@@ -35,7 +35,7 @@ pub(crate) fn transitions(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         let playing = app.show.as_ref().is_some_and(|s| s.preview_only);
         let output = ToggleButton::new(tl!("Preview"), Bind::given(playing))
             .icon(Icon::Preview.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .tooltip(tl!("Play this slide's transition"))
             .show(ui);
         // PLAN: ToggleButtonOutput exposes activation through clicks; EditResponse has no clicked method.
@@ -95,7 +95,7 @@ pub(crate) fn transitions(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             let options = transition_effect_rows(&kind, cur.as_ref().map(|t| t.option.as_str()));
             let button = Button::new(tl!("Effect\nOptions"))
                 .icon(Icon::EffectOptions.id())
-                .arrangement(Arrangement::Stacked)
+                .arrangement(Arrangement::Inline)
                 .enabled(!options.is_empty())
                 .popup(PopupKind::Menu)
                 .show(ui);
@@ -154,7 +154,7 @@ pub(crate) fn transitions(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         Stack::new().show(ui, |ui, _| timing(app, ui, cur.as_ref()));
     });
     row.group(RibbonGroup::new("apply", "Apply To All", Icon::ApplyToAll.id().into()).inline(), |ui| {
-        Button::command("transition.applyAll").label(tl!("Apply\nTo All")).icon(Icon::ApplyToAll.id()).arrangement(Arrangement::Stacked).show(ui);
+        Button::command("transition.applyAll").label(tl!("Apply\nTo All")).icon(Icon::ApplyToAll.id()).arrangement(Arrangement::Inline).show(ui);
     });
 }
 

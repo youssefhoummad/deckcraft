@@ -27,7 +27,7 @@ fn photo_album_button(app: &mut SlideApp, ui: &mut Ui) {
     let picked = SplitButton::command("insert.photoAlbum", SplitMenu::Entries(&entries))
         .label(tl!("Photo Album"))
         .icon(Icon::Picture.id())
-        .arrangement(Arrangement::Stacked)
+        .arrangement(Arrangement::Inline)
         .arrow_label(tl!("Photo Album options"))
         .show(ui);
     if let Some(id) = picked.chosen {
@@ -40,14 +40,14 @@ pub(crate) fn insert(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     row.group(RibbonGroup::new("slides", tl!("Slides"), Icon::NewSlide.id().into()).inline(), |ui| {
         SplitButton::<()>::command("slide.new", SplitMenu::Body(Box::new(|ui, cx| layout_gallery(app, ui, cx, "slide.new"))))
             .icon(Icon::NewSlide.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .arrow_label(crate::i18n::fmt(tl!("{name} options"), &[("name", crate::i18n::t_flat("New Slide").as_str())]))
             .show(ui);
     });
     row.group(RibbonGroup::new("tables", tl!("Tables"), Icon::Table.id().into()).inline(), |ui| {
         let button = Button::new(tl!("Table"))
             .icon(Icon::Table.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .enabled(commands::resolve(ui.ctx(), "insert.table").enabled)
             .show(ui);
         Menu::new(crate::i18n::fmt(tl!("{name} options"), &[("name", tl!("Table"))])).opened_by(&button.response, Trigger::Click).show(
@@ -69,11 +69,11 @@ pub(crate) fn insert(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         );
     });
     row.group(RibbonGroup::new("pictures", tl!("Images"), Icon::Picture.id().into()).inline(), |ui| {
-        Button::command("app.insertPictureDialog").label(tl!("Pictures")).icon(Icon::Picture.id()).arrangement(Arrangement::Stacked).show(ui);
+        Button::command("app.insertPictureDialog").label(tl!("Pictures")).icon(Icon::Picture.id()).arrangement(Arrangement::Inline).show(ui);
         photo_album_button(app, ui);
         Button::new(tl!("Screenshot"))
             .icon(Icon::Screenshot.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .enabled(false)
             .tooltip(TooltipSpec::new(tl!("Screenshot")).disabled_text(tl!("Screenshot (not available yet)")))
             .show(ui);
@@ -81,7 +81,7 @@ pub(crate) fn insert(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     row.group(RibbonGroup::new("illustrations", "Illustrations", Icon::Shapes.id().into()).inline(), |ui| {
         let shapes = Button::new(tl!("Shapes"))
             .icon(Icon::Shapes.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .enabled(commands::resolve(ui.ctx(), "shape.insert").enabled)
             .popup(PopupKind::Menu)
             .show(ui);
@@ -94,7 +94,7 @@ pub(crate) fn insert(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         });
         let icons = Button::new(tl!("Icons"))
             .icon(Icon::Icons.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .enabled(commands::resolve(ui.ctx(), "insert.icon").enabled)
             .popup(PopupKind::Dialog)
             .show(ui);
@@ -104,11 +104,11 @@ pub(crate) fn insert(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         Button::command(CommandRef::with_params("app.dialog", json!({"id": "smartart"})))
             .label(tl!("Diagram"))
             .icon(Icon::SmartArt.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
         let chart = Button::new(tl!("Chart"))
             .icon(Icon::Chart.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .enabled(commands::resolve(ui.ctx(), "insert.chart").enabled)
             .popup(PopupKind::Menu)
             .show(ui);
@@ -126,7 +126,7 @@ pub(crate) fn insert(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     row.group(RibbonGroup::new("links", tl!("Links"), Icon::Link.id().into()).inline(), |ui| {
         let zoom = Button::new(tl!("Zoom"))
             .icon(Icon::Zoom.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .enabled(commands::resolve(ui.ctx(), "insert.zoom").enabled)
             .popup(PopupKind::Dialog)
             .show(ui);
@@ -136,11 +136,11 @@ pub(crate) fn insert(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         Button::command(CommandRef::with_params("app.dialog", json!({"id": "hyperlink"})))
             .label(tl!("Link"))
             .icon(Icon::Link.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
         let action = Button::new(tl!("Action"))
             .icon(Icon::Action.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .enabled(commands::resolve(ui.ctx(), "insert.actionButton").enabled)
             .popup(PopupKind::Menu)
             .show(ui);
@@ -165,19 +165,19 @@ pub(crate) fn insert(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         Button::command(CommandRef::with_params("app.dialog", json!({"id": "comment"})))
             .label(tl!("Comment"))
             .icon(Icon::Comment.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
     });
     row.group(RibbonGroup::new("text", tl!("Text"), Icon::TextBox.id().into()).inline(), |ui| {
-        Button::command("insert.textBox").icon(Icon::TextBox.id()).arrangement(Arrangement::Stacked).show(ui);
+        Button::command("insert.textBox").icon(Icon::TextBox.id()).arrangement(Arrangement::Inline).show(ui);
         Button::command(CommandRef::with_params("app.dialog", json!({"id": "headerFooter"})))
             .label(crate::i18n::t_flat("Header & Footer"))
             .icon(Icon::HeaderFooter.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
         let decorative = Button::new(tl!("Decorative Text"))
             .icon(Icon::WordArt.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .enabled(commands::resolve(ui.ctx(), "insert.wordArt").enabled)
             .show(ui);
         Menu::new("Decorative Text styles").opened_by(&decorative.response, Trigger::Click).show(ui, |ui, _| {
@@ -187,21 +187,21 @@ pub(crate) fn insert(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
                     .show(ui);
             }
         });
-        Button::command("insert.dateTime").icon(Icon::DateTime.id()).arrangement(Arrangement::Stacked).show(ui);
-        Button::command("insert.slideNumber").icon(Icon::SlideNumber.id()).arrangement(Arrangement::Stacked).show(ui);
+        Button::command("insert.dateTime").icon(Icon::DateTime.id()).arrangement(Arrangement::Inline).show(ui);
+        Button::command("insert.slideNumber").icon(Icon::SlideNumber.id()).arrangement(Arrangement::Inline).show(ui);
     });
     row.group(RibbonGroup::new("symbols", tl!("Symbols"), Icon::Symbol.id().into()).inline(), |ui| {
         for (id, icon, label) in [("equation", Icon::Equation, "Equation"), ("symbol", Icon::Symbol, "Symbol")] {
             Button::command(CommandRef::with_params("app.dialog", json!({"id": id})))
                 .label(tl!(label))
                 .icon(icon.id())
-                .arrangement(Arrangement::Stacked)
+                .arrangement(Arrangement::Inline)
                 .show(ui);
         }
     });
     row.group(RibbonGroup::new("media", tl!("Media"), Icon::Video.id().into()).inline(), |ui| {
-        Button::command("app.insertVideoDialog").label(tl!("Video")).icon(Icon::Video.id()).arrangement(Arrangement::Stacked).show(ui);
-        Button::command("app.insertAudioDialog").label(tl!("Audio")).icon(Icon::Audio.id()).arrangement(Arrangement::Stacked).show(ui);
+        Button::command("app.insertVideoDialog").label(tl!("Video")).icon(Icon::Video.id()).arrangement(Arrangement::Inline).show(ui);
+        Button::command("app.insertAudioDialog").label(tl!("Audio")).icon(Icon::Audio.id()).arrangement(Arrangement::Inline).show(ui);
     });
 }
 

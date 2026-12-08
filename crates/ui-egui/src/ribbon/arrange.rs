@@ -118,7 +118,7 @@ pub(crate) fn arrange_group(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             let out = SplitButton::command(id, SplitMenu::Entries(&choices))
                 .label(tl!(label))
                 .icon(icon.id())
-                .arrangement(Arrangement::Stacked)
+                .arrangement(Arrangement::Inline)
                 .arrow_label(crate::i18n::fmt(tl!("{name} options"), &[("name", tl!(label))]))
                 .show(ui);
             if let Some(command) = out.chosen {
@@ -128,12 +128,12 @@ pub(crate) fn arrange_group(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         Button::command(CommandRef::with_params("view.pane", json!({"pane": "selection"})))
             .label(crate::i18n::t_flat("Selection Pane"))
             .icon(Icon::SelectionPane.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
         let enabled = commands::resolve(ui.ctx(), CommandRef::new("arrange.align")).enabled;
         let align = Button::new(tl!("Align"))
             .icon(Icon::AlignObjects.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .enabled(enabled)
             .trailing_icon(DisclosureGlyph::menu_button())
             .popup(PopupKind::Menu)

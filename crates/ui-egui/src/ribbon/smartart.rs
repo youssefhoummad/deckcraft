@@ -30,7 +30,7 @@ pub(crate) fn smartart_design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         Button::command(CommandRef::with_params("view.pane", json!({"pane": "smartart", "toggle": true})))
             .icon(Icon::SmartArt.id())
             .label(tl!("Text Pane"))
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .tooltip(tl!("Type and organise the diagram's text"))
             .show(ui);
         Stack::new().gap(Gap::Tight).show(ui, |ui, _| {

@@ -26,15 +26,15 @@ pub(crate) fn view(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             (Icon::ViewSorter, "view.sorter"),
             (Icon::ViewNotesPage, "view.notesPage"),
         ] {
-            ToggleButton::command(id).icon(icon.id()).arrangement(Arrangement::Stacked).show(ui);
+            ToggleButton::command(id).icon(icon.id()).arrangement(Arrangement::Inline).show(ui);
         }
-        Button::command("view.reading").icon(Icon::ViewReading.id()).arrangement(Arrangement::Stacked).show(ui);
+        Button::command("view.reading").icon(Icon::ViewReading.id()).arrangement(Arrangement::Inline).show(ui);
     });
     row.group(RibbonGroup::new("masters", "Master Views", Icon::SlideMaster.id().into()).inline(), |ui| {
         for (icon, id) in
             [(Icon::SlideMaster, "view.slideMaster"), (Icon::HandoutMaster, "view.handoutMaster"), (Icon::NotesMaster, "view.notesMaster")]
         {
-            ToggleButton::command(CommandRef::with_params(id, json!({"toggle": true}))).icon(icon.id()).arrangement(Arrangement::Stacked).show(ui);
+            ToggleButton::command(CommandRef::with_params(id, json!({"toggle": true}))).icon(icon.id()).arrangement(Arrangement::Inline).show(ui);
         }
     });
     row.group(RibbonGroup::new("show", "Show", Icon::Gridlines.id().into()).inline(), |ui| {
@@ -46,9 +46,9 @@ pub(crate) fn view(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         Button::command("view.gridOptions")
             .label(crate::i18n::t_flat("Grid Options"))
             .icon(Icon::Gridlines.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
-        ToggleButton::command("view.notes").icon(Icon::Notes.id()).arrangement(Arrangement::Stacked).show(ui);
+        ToggleButton::command("view.notes").icon(Icon::Notes.id()).arrangement(Arrangement::Inline).show(ui);
     });
     row.group(RibbonGroup::new("zoom", "Zoom", Icon::ZoomGlass.id().into()).inline(), |ui| {
         let mut entries: Vec<Entry<Option<u16>>> =
@@ -58,7 +58,7 @@ pub(crate) fn view(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .label(tl!("Zoom"))
             .arrow_label(crate::i18n::fmt(tl!("{name} options"), &[("name", tl!("Zoom"))]))
             .icon(Icon::ZoomGlass.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
         if let Some(percent) = picked.chosen {
             match percent {
@@ -73,24 +73,24 @@ pub(crate) fn view(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         Button::command("view.fit")
             .label(crate::i18n::t_flat("Fit to Window"))
             .icon(Icon::FitToWindow.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
     });
     row.group(RibbonGroup::new("window", "Window", Icon::NewWindow.id().into()).inline(), |ui| {
         ToggleButton::command("view.newWindow")
             .icon(Icon::NewWindow.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .enabled(app.session.active().is_some())
             .tooltip(TooltipSpec::new(tl!("Open another window on this presentation")))
             .show(ui);
     });
     row.group(RibbonGroup::new("appearance", "Appearance", Icon::Palette.id().into()).inline(), |ui| {
-        ToggleButton::command("view.grayscale").icon(Icon::Grayscale.id()).arrangement(Arrangement::Stacked).show(ui);
+        ToggleButton::command("view.grayscale").icon(Icon::Grayscale.id()).arrangement(Arrangement::Inline).show(ui);
         let dark = app.ui.brightness == state::Brightness::Dark;
         ToggleButton::new(crate::i18n::t_flat("Dark Mode"), Bind::given(dark))
             .command("view.dark")
             .icon(Icon::Palette.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .show(ui);
     });
 }

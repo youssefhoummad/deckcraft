@@ -29,19 +29,19 @@ pub(super) fn pens() -> [(Icon, &'static str, ToolKind); 5] {
 pub(crate) fn draw(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     row.group(RibbonGroup::new("tools", tl!("Tools"), Icon::LassoSelect.id().into()).inline(), |ui| {
         for (icon, label, kind) in tools() {
-            ToggleButton::command(states::tool_ref(&kind, false)).label(tl!(label)).icon(icon.id()).arrangement(Arrangement::Stacked).show(ui);
+            ToggleButton::command(states::tool_ref(&kind, false)).label(tl!(label)).icon(icon.id()).arrangement(Arrangement::Inline).show(ui);
         }
     });
     row.group(RibbonGroup::new("pens", tl!("Pens"), Icon::Pen.id().into()).inline(), |ui| {
         for (icon, label, kind) in pens() {
-            ToggleButton::command(states::tool_ref(&kind, false)).label(tl!(label)).icon(icon.id()).arrangement(Arrangement::Stacked).show(ui);
+            ToggleButton::command(states::tool_ref(&kind, false)).label(tl!(label)).icon(icon.id()).arrangement(Arrangement::Inline).show(ui);
         }
     });
     row.group(RibbonGroup::new("convert", tl!("Convert"), Icon::InkToShape.id().into()).inline(), |ui| {
         let has_ink = app.session.doc().is_ok_and(|d| d.shapes().iter().any(|s| matches!(s.kind, deckcraft_model::ShapeKind::Ink { .. })));
         if Button::new(tl!("Ink to Shape"))
             .icon(Icon::InkToShape.id())
-            .arrangement(Arrangement::Stacked)
+            .arrangement(Arrangement::Inline)
             .enabled(has_ink)
             .tooltip(TooltipSpec::new(tl!("Ink to Shape: turn drawn lines, rectangles, ovals and triangles into shapes")))
             .show(ui)
@@ -56,7 +56,7 @@ pub(crate) fn draw(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         {
             Button::new(crate::i18n::t_flat(label))
                 .icon(icon.id())
-                .arrangement(Arrangement::Stacked)
+                .arrangement(Arrangement::Inline)
                 .enabled(false)
                 .tooltip(TooltipSpec::new(crate::i18n::t_flat(label)).disabled_text(tl!(reason)))
                 .show(ui);
