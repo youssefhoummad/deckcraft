@@ -39,9 +39,15 @@ pub(crate) fn view(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     });
     row.group(RibbonGroup::new("show", "Show", Icon::Gridlines.id().into()).inline(), |ui| {
         Stack::new().show(ui, |ui, _| {
-            Checkbox::new(Bind::given(app.ui.ruler)).command("view.ruler").label(tl!("Ruler")).show(ui);
-            Checkbox::new(Bind::given(app.ui.gridlines)).command("view.gridlines").label(tl!("Gridlines")).show(ui);
-            Checkbox::new(Bind::given(app.ui.guides)).command("view.guides").label(tl!("Guides")).show(ui);
+            for (on, id, label, icon) in [
+                (app.ui.ruler, "view.ruler", tl!("Ruler"), Icon::Ruler),
+                (app.ui.gridlines, "view.gridlines", tl!("Gridlines"), Icon::Gridlines),
+                (app.ui.guides, "view.guides", tl!("Guides"), Icon::Guides),
+            ] {
+                if ToggleButton::new(label, Bind::given(on)).icon(icon.id()).arrangement(Arrangement::Inline).show(ui).clicks > 0 {
+                    let _ = app.run(id, json!({}));
+                }
+            }
         });
         Button::command("view.gridOptions")
             .label(crate::i18n::t_flat("Grid Options"))

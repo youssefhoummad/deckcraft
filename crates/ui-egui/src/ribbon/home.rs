@@ -138,8 +138,7 @@ fn font(app: &mut SlideApp, ui: &mut Ui, state: &Value) {
             let groups = [HostFontGroup::new(None, &theme)];
             let actions = [Word::plain(tl!("Rescan Installed Fonts")).into()];
             let picked = ui
-                .scope(|ui| {
-                    ui.set_max_width(125.0);
+                .allocate_ui_with_layout(egui::vec2(125.0, ui.available_height()), egui::Layout::left_to_right(egui::Align::Center), |ui| {
                     super::compact(ui, |ui| FontPicker::new(Word::plain(tl!("Font")), Bind::given(family), fonts::catalog())
                 .kind(FontPickerKind::Plain)
                 .name_click(NameClick::OpensList)
