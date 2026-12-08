@@ -72,6 +72,7 @@ macro_rules! icons {
 }
 
 mod draw;
+mod fluent;
 mod geometry;
 
 use draw::draw;
@@ -350,7 +351,7 @@ pub fn register() {
     static DOCS: OnceLock<Vec<(&'static str, Vec<u8>)>> = OnceLock::new();
     static ENTRIES: OnceLock<Vec<(&'static str, &'static [u8])>> = OnceLock::new();
     static SET: OnceLock<AppIcons> = OnceLock::new();
-    let docs = DOCS.get_or_init(|| Icon::ALL.iter().map(|&icon| (icon.registered_name(), geometry::document(icon))).collect());
+    let docs = DOCS.get_or_init(|| Icon::ALL.iter().map(|&icon| (icon.registered_name(), fluent::get(icon.name()).map_or_else(|| geometry::document(icon), <[u8]>::to_vec))).collect());
     let entries = ENTRIES.get_or_init(|| docs.iter().map(|(name, bytes)| (*name, bytes.as_slice())).collect());
     register_app_icons(SET.get_or_init(|| AppIcons::new("deckcraft", Some(geometry::BASE_STROKE), entries.as_slice())));
 }
