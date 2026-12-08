@@ -18,7 +18,7 @@ use serde_json::{Value, json};
 
 use super::arrange::arrange_menu;
 use super::galleries::{
-    self, LayoutPick, apply_fill, cref_param, effects_menu, layout_gallery, outline_menu, quick_styles, shapes_gallery, smartart_gallery,
+    self, apply_fill, cref_param, effects_menu, layout_gallery, outline_menu, quick_styles, shapes_gallery,
 };
 use super::{fmt_state, fonts};
 use crate::SlideApp;
@@ -137,13 +137,18 @@ fn font(app: &mut SlideApp, ui: &mut Ui, state: &Value) {
             let theme = fonts::theme_font_rows(app);
             let groups = [HostFontGroup::new(None, &theme)];
             let actions = [Word::plain(tl!("Rescan Installed Fonts")).into()];
-            let picked = FontPicker::new(Word::plain(tl!("Font")), Bind::given(family), fonts::catalog())
+            let picked = ui
+                .scope(|ui| {
+                    ui.set_max_width(125.0);
+                    FontPicker::new(Word::plain(tl!("Font")), Bind::given(family), fonts::catalog())
                 .kind(FontPickerKind::Plain)
                 .name_click(NameClick::OpensList)
                 .host(&groups)
                 .actions(&actions)
                 .enabled(commands::resolve(ui.ctx(), "format.font").enabled)
-                .show(ui);
+                .show(ui)
+                })
+                .inner;
             if let Some(family) = picked.host_picked.as_ref().or(picked.picked.as_ref()).or_else(|| picked.edit.events.committed()) {
                 let _ = app.run("format.font", json!({"family": family}));
             }
@@ -312,16 +317,6 @@ fn paragraph(app: &mut SlideApp, ui: &mut Ui) {
                 for (label, anchor) in [("Top", "top"), ("Middle", "middle"), ("Bottom", "bottom")] {
                     MenuItem::command(CommandRef::with_params("format.anchor", json!({"anchor": anchor}))).label(Word::plain(tl!(label))).show(ui);
                 }
-            });
-            let diagram = IconButton::new(Icon::SmartArt.id())
-                .label(Word::plain(tl!("Convert to Diagram")))
-                .popup(PopupKind::Menu)
-                .popup_mark(PopupMark::Menu)
-                .enabled(commands::resolve(ui.ctx(), "smartArt.fromText").enabled)
-                .show(ui);
-            Menu::new(Word::plain(tl!("Convert to Diagram"))).opened_by(&diagram.response, Trigger::Click).show(ui, |ui, cx| {
-                let pick = LayoutPick { cmd: "smartArt.fromText", extra: json!({}), current: "", style: "", colors: "", nodes: None };
-                smartart_gallery(app, ui, cx, pick);
             });
     });
 }

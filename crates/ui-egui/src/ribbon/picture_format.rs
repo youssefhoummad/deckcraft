@@ -25,7 +25,7 @@ use serde_json::{Value, json};
 /// Opens the picture adjustment, style, border, crop and size groups.
 pub(crate) fn picture_format(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     row.group(RibbonGroup::new("picture.adjust", tl!("Adjust"), Icon::Corrections.id().into()).inline(), |ui| {
-        let opener = Button::new(tl!("Remove\nBackground"))
+        let opener = Button::new(tl!("Remove Background"))
             .enabled(resolve(ui.ctx(), "picture.removeBackground").enabled)
             .icon(Icon::RemoveBackground.id())
             .arrangement(Arrangement::Inline)
@@ -102,7 +102,7 @@ pub(crate) fn picture_format(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
                 cx.request_close();
             }
         });
-        let opener = Button::new(tl!("Artistic\nEffects"))
+        let opener = Button::new(tl!("Artistic Effects"))
             .enabled(resolve(ui.ctx(), "picture.artisticEffect").enabled)
             .icon(Icon::ArtisticEffects.id())
             .arrangement(Arrangement::Inline)
@@ -196,7 +196,7 @@ pub(crate) fn picture_format(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .show(ui);
         Button::command(CommandRef::with_params("app.dialog", json!({"id": "altText"})))
             .icon(Icon::AltText.id())
-            .label(tl!("Alt\nText"))
+            .label(tl!("Alt Text"))
             .arrangement(Arrangement::Inline)
             .show(ui);
     });

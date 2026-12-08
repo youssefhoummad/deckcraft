@@ -106,7 +106,7 @@ pub(crate) fn animations(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             let effect_rows = cur.as_ref().map(|c| animation_effect_rows(&c.effect, c.class, Some(c.option.as_str()))).unwrap_or_default();
             let effect = cur.as_ref().map(|c| c.effect.as_str()).unwrap_or_default();
             let build = cur.as_ref().map(|c| text_build_id(c.text_build));
-            let button = Button::new(tl!("Effect\nOptions"))
+            let button = Button::new(tl!("Effect Options"))
                 .icon(Icon::EffectOptions.id())
                 .arrangement(Arrangement::Inline)
                 .enabled(cur.is_some())
@@ -127,9 +127,27 @@ pub(crate) fn animations(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             });
         });
     });
+    row.group(RibbonGroup::new("timing", tl!("Timing"), Icon::Duration.id().into()).inline(), |ui| {
+        let starts = [
+            Entry::new("onClick".to_string(), tl!("On Click")),
+            Entry::new("withPrevious".to_string(), tl!("With Previous")),
+            Entry::new("afterPrevious".to_string(), tl!("After Previous")),
+        ];
+        let start = cur
+            .as_ref()
+            .map(|c| match c.start {
+                deckcraft_model::AnimStart::OnClick => "onClick",
+                deckcraft_model::AnimStart::WithPrevious => "withPrevious",
+                deckcraft_model::AnimStart::AfterPrevious => "afterPrevious",
+            })
+            .unwrap_or("")
+            .to_string();
+        // Start, Duration and Delay stand in three rows, as the old ribbon stacked them.
+        Stack::new().show(ui, |ui, _| timing(app, ui, cur.as_ref(), &starts, &start));
+    });
     row.group(RibbonGroup::new("advanced-animation", "Advanced Animation", Icon::AddAnimation.id().into()).inline(), |ui| {
         ui.horizontal(|ui| {
-            let button = Button::new(tl!("Add\nAnimation"))
+            let button = Button::new(tl!("Add Animation"))
                 .icon(Icon::AddAnimation.id())
                 .arrangement(Arrangement::Inline)
                 .enabled(has_sel)
@@ -152,7 +170,7 @@ pub(crate) fn animations(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
                 }
             });
             Button::command(CommandRef::with_params("view.pane", json!({"pane": "animation"})))
-                .label(tl!("Animation\nPane"))
+                .label(tl!("Animation Pane"))
                 .icon(Icon::AnimationPane.id())
                 .arrangement(Arrangement::Inline)
                 .show(ui);
@@ -180,30 +198,12 @@ pub(crate) fn animations(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
                 app,
                 ui,
                 (Icon::AnimationPainter, Arrangement::Inline),
-                tl!("Animation\nPainter"),
+                tl!("Animation Painter"),
                 "animation.painter",
                 armed,
                 tl!("Animation Painter (double-click to keep it on)"),
             );
         });
-    });
-    row.group(RibbonGroup::new("timing", tl!("Timing"), Icon::Duration.id().into()).inline(), |ui| {
-        let starts = [
-            Entry::new("onClick".to_string(), tl!("On Click")),
-            Entry::new("withPrevious".to_string(), tl!("With Previous")),
-            Entry::new("afterPrevious".to_string(), tl!("After Previous")),
-        ];
-        let start = cur
-            .as_ref()
-            .map(|c| match c.start {
-                deckcraft_model::AnimStart::OnClick => "onClick",
-                deckcraft_model::AnimStart::WithPrevious => "withPrevious",
-                deckcraft_model::AnimStart::AfterPrevious => "afterPrevious",
-            })
-            .unwrap_or("")
-            .to_string();
-        // Start, Duration and Delay stand in three rows, as the old ribbon stacked them.
-        Stack::new().show(ui, |ui, _| timing(app, ui, cur.as_ref(), &starts, &start));
     });
 }
 

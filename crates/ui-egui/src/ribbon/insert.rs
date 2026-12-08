@@ -102,7 +102,7 @@ pub(crate) fn insert(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             icons_popup(app, ui, cx);
         });
         Button::command(CommandRef::with_params("app.dialog", json!({"id": "smartart"})))
-            .label(tl!("Diagram"))
+            .label(tl!("SmartArt"))
             .icon(Icon::SmartArt.id())
             .arrangement(Arrangement::Inline)
             .show(ui);
@@ -163,7 +163,7 @@ pub(crate) fn insert(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     });
     row.group(RibbonGroup::new("comments", tl!("Comments"), Icon::Comment.id().into()).inline(), |ui| {
         Button::command(CommandRef::with_params("app.dialog", json!({"id": "comment"})))
-            .label(tl!("Comment"))
+            .label(tl!("New Comment"))
             .icon(Icon::Comment.id())
             .arrangement(Arrangement::Inline)
             .show(ui);

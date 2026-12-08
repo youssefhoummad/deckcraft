@@ -2,7 +2,7 @@ use crate::{SlideApp, icons::Icon, theme};
 use craft::behavior::{Selection, SelectionChange, keyed};
 use craft::keymap::CommandRef;
 use craft::menu::ribbon::{Gallery, GalleryFace, GalleryItem, GalleryMore, RibbonGroup, RibbonRow};
-use craft::ui::buttons::{Arrangement, Button};
+use craft::ui::buttons::{Arrangement, Button, IconButton, PopupMark};
 use craft::ui::contract::{
     Bind, BodyCx, CollectionEvent, PopupKind, Props as _, SelectMode, Show as _, ShowCollection as _, ShowContainer as _, Sizing, Trigger,
 };
@@ -42,13 +42,16 @@ pub(crate) fn design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
                 cx.request_close();
             }
         };
-        let button = Button::new(tl!("Themes")).icon(Icon::Themes.id()).arrangement(Arrangement::Inline).popup(PopupKind::Menu).show(ui);
-        Menu::new(tl!("Themes")).opened_by(&button.response, Trigger::Click).show(ui, |ui, cx| more(ui, cx));
-        if let Some(name) = more_pick {
+        let shown = swatch_strip(ui, &themes, &names, selected, 7);
+        let button = IconButton::new(Icon::Themes.id()).label(tl!("More themes")).popup(PopupKind::Menu).popup_mark(PopupMark::Menu).show(ui);
+        Menu::new(tl!("Themes")).opened_by(&button.response, Trigger::Click).show(ui, |ui, cx| {
+            more(ui, cx);
+            MenuItem::command("app.browseThemeDialog").label(tl!("Browse for Themes…")).show(ui);
+        });
+        if let Some(name) = more_pick.or(shown.and_then(|i| names.get(i).cloned())) {
             let _ = app.run("design.theme", json!({"name": name}));
         }
         // PLAN: plan error: design.browseTheme requires import data; the picker command is app.browseThemeDialog.
-        Button::command("app.browseThemeDialog").label(tl!("Browse for Themes…")).icon(Icon::Themes.id()).show(ui);
     });
     if let Some(th) = app.session.active().and_then(|d| d.doc.masters.first().map(|m| m.theme.clone())) {
         let variants = deckcraft_model::theme::theme_variants(&th);
@@ -66,7 +69,8 @@ pub(crate) fn design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .collect();
         row.group(RibbonGroup::new("variants", tl!("Variants"), Icon::Themes.id().into()).inline(), |ui| {
             let mut pick = None;
-            let button = Button::new(tl!("Variants")).icon(Icon::Themes.id()).arrangement(Arrangement::Inline).popup(PopupKind::Menu).show(ui);
+            let strip = swatch_strip(ui, &tiles, &[], current, 4);
+            let button = IconButton::new(Icon::Themes.id()).label(tl!("More variants")).popup(PopupKind::Menu).popup_mark(PopupMark::Menu).show(ui);
             Menu::new(tl!("Variants")).opened_by(&button.response, Trigger::Click).show(ui, |ui, cx| {
                 if let Some(i) = grid_pick(ui, TileGrid::new(tl!("Variants")).card_columns(4), tiles.len(), current, |i| {
                     let th = &tiles[i];
@@ -76,6 +80,9 @@ pub(crate) fn design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
                     cx.request_close();
                 }
             });
+            if pick.is_none() {
+                pick = strip;
+            }
             if let Some(index) = pick {
                 let _ = app.run("design.variant", json!({"index": index}));
             }
@@ -123,7 +130,7 @@ pub(crate) fn design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
                     }
                 }
             });
-            let button = Button::new(tl!("Background\nStyles"))
+            let button = Button::new(tl!("Background"))
                 .icon(Icon::BackgroundStyles.id())
                 .arrangement(Arrangement::Inline)
                 .popup(PopupKind::Menu)
@@ -166,7 +173,7 @@ pub(crate) fn design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     });
     row.group(RibbonGroup::new("slide-size", tl!("Slide Size"), Icon::SlideSize.id().into()).inline(), |ui| {
         ui.horizontal(|ui| {
-            let button = Button::new(tl!("Slide\nSize")).icon(Icon::SlideSize.id()).arrangement(Arrangement::Inline).popup(PopupKind::Menu).show(ui);
+            let button = Button::new(tl!("Slide Size")).icon(Icon::SlideSize.id()).arrangement(Arrangement::Inline).popup(PopupKind::Menu).show(ui);
             Menu::new(tl!("Slide Size")).opened_by(&button.response, Trigger::Click).show(ui, |ui, _| {
                 for (label, preset) in [("Standard (4:3)", "standard"), ("Widescreen (16:9)", "widescreen")] {
                     if MenuItem::new(tl!(label)).show(ui).ran {
@@ -178,7 +185,7 @@ pub(crate) fn design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
                 }
             });
             Button::command(CommandRef::with_params("view.pane", json!({"pane": "background"})))
-                .label(tl!("Format\nBackground"))
+                .label(tl!("Format Background"))
                 .icon(Icon::FormatBackground.id())
                 .arrangement(Arrangement::Inline)
                 .show(ui);
@@ -186,12 +193,50 @@ pub(crate) fn design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     });
     row.group(RibbonGroup::new("designer", tl!("Design Ideas"), Icon::DesignIdeas.id().into()).inline(), |ui| {
         Button::command(CommandRef::with_params("view.pane", json!({"pane": "designer"})))
-            .label(tl!("Design\nIdeas"))
+            .label(tl!("Design Ideas"))
             .icon(Icon::DesignIdeas.id())
             .arrangement(Arrangement::Inline)
             .show(ui);
     });
 }
+
+/// A row of small clickable theme swatches painted straight onto the ribbon, like the inline gallery strip of
+/// PowerPoint for the web. Returns the index clicked in this pass.
+fn swatch_strip(ui: &mut Ui, themes: &[deckcraft_model::Theme], names: &[String], selected: Option<usize>, count: usize) -> Option<usize> {
+    let mut picked = None;
+    ui.spacing_mut().item_spacing.x = 6.0;
+    ui.horizontal(|ui| {
+        for (i, th) in themes.iter().enumerate().take(count) {
+            let (rect, response) = ui.allocate_exact_size(vec2(46.0, 30.0), egui::Sense::click());
+            let bg = theme::to_color32(th.colors.get(deckcraft_color::SchemeSlot::Lt1));
+            let fg = theme::to_color32(th.colors.get(deckcraft_color::SchemeSlot::Dk1));
+            let painter = ui.painter();
+            painter.rect_filled(rect, CornerRadius::same(2), bg);
+            painter.text(rect.left_top() + vec2(6.0, 3.0), egui::Align2::LEFT_TOP, "Aa", egui::FontId::proportional(13.0), fg);
+            let width = (rect.width() - 10.0) / 6.0;
+            for (k, color) in th.colors.colors.iter().skip(4).take(6).enumerate() {
+                let bar = Rect::from_min_size(pos2(rect.min.x + 5.0 + k as f32 * width, rect.max.y - 8.0), vec2(width - 1.0, 4.0));
+                painter.rect_filled(bar, CornerRadius::ZERO, theme::to_color32(*color));
+            }
+            let stroke = if selected == Some(i) {
+                egui::Stroke::new(2.0, Color32::from_rgb(0xD2, 0x47, 0x26))
+            } else if response.hovered() {
+                egui::Stroke::new(1.5, Color32::from_gray(120))
+            } else {
+                egui::Stroke::new(1.0, Color32::from_gray(190))
+            };
+            painter.rect_stroke(rect, CornerRadius::same(2), stroke, egui::StrokeKind::Inside);
+            if response.clicked() {
+                picked = Some(i);
+            }
+            if let Some(name) = names.get(i) {
+                response.on_hover_text(name);
+            }
+        }
+    });
+    picked
+}
+
 
 /// Paints the document colours of a theme, with the interface's border role.
 pub fn paint_theme_tile(cx: &ContentPainterCx<'_>, r: Rect, th: &deckcraft_model::Theme) {

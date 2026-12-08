@@ -96,7 +96,7 @@ pub(crate) fn transitions(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
                 let _ = app.run("transition.set", json!({"kind": kind}));
             }
             let options = transition_effect_rows(&kind, cur.as_ref().map(|t| t.option.as_str()));
-            let button = Button::new(tl!("Effect\nOptions"))
+            let button = Button::new(tl!("Effect Options"))
                 .icon(Icon::EffectOptions.id())
                 .arrangement(Arrangement::Inline)
                 .enabled(!options.is_empty())
@@ -157,7 +157,7 @@ pub(crate) fn transitions(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         Stack::new().show(ui, |ui, _| timing(app, ui, cur.as_ref()));
     });
     row.group(RibbonGroup::new("apply", "Apply To All", Icon::ApplyToAll.id().into()).inline(), |ui| {
-        Button::command("transition.applyAll").label(tl!("Apply\nTo All")).icon(Icon::ApplyToAll.id()).arrangement(Arrangement::Inline).show(ui);
+        Button::command("transition.applyAll").label(tl!("Apply To All")).icon(Icon::ApplyToAll.id()).arrangement(Arrangement::Inline).show(ui);
     });
 }
 
