@@ -13,8 +13,6 @@ use super::SlideApp;
 const DATE_LANGS: &[(&str, &str)] = &[
     ("en-US", "English (United States)"),
     ("en-GB", "English (United Kingdom)"),
-    ("fr-FR", "French (France)"),
-    ("sv-SE", "Swedish"),
 ];
 
 /// Samples `field_text` can compute for `lang`. Named months and AM/PM exist for English only;
