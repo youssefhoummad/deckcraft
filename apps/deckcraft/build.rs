@@ -30,6 +30,7 @@ fn main() {
     };
     println!("cargo:rerun-if-changed=../../assets/app-icon/deckcraft.ico");
     println!("cargo:rerun-if-changed=../../assets/app-icon/deckcraft-nightly.ico");
+    println!("cargo:rerun-if-changed=../../assets/app-icon/deckcraft-document.ico");
     println!("cargo:rerun-if-env-changed=DECKCRAFT_REQUIRE_WINRES");
     println!("cargo:rerun-if-env-changed=DECKCRAFT_VERSION");
     let built_version = if nightly {
@@ -56,6 +57,8 @@ fn main() {
         .set("LegalCopyright", "Copyright (c) the DeckCraft authors. MIT OR Apache-2.0.")
         .set("OriginalFilename", "deckcraft.exe")
         .set("InternalName", "deckcraft");
+    // The presentation file-type icon (for the .pptx association: `deckcraft.exe,1`).
+    res.set_icon_with_id("../../assets/app-icon/deckcraft-document.ico", "2");
     if nightly {
         // The Launcher verifies the PE ProductVersion against the exact feed identity, not FileVersion.
         res.set("ProductVersion", &built_version);
