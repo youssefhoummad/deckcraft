@@ -14,7 +14,6 @@ const DATE_LANGS: &[(&str, &str)] = &[
     ("en-US", "English (United States)"),
     ("en-GB", "English (United Kingdom)"),
     ("fr-FR", "French (France)"),
-    ("ja-JP", "Japanese"),
     ("sv-SE", "Swedish"),
 ];
 

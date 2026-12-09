@@ -131,9 +131,6 @@ pub const LANGS: &[(&str, &str)] = &[
     ("Srpski (latinica)", "sr-Latn-RS"),
     ("Türkçe", "tr-TR"),
     ("Ελληνικά", "el-GR"),
-    ("日本語", "ja-JP"),
-    ("中文(中国)", "zh-CN"),
-    ("한국어", "ko-KR"),
     ("العربية", "ar-SA"),
     ("עברית", "he-IL"),
 ];
